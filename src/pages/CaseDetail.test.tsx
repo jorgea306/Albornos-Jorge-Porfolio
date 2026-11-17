@@ -157,7 +157,7 @@ describe('CaseDetail: variante corta y slug desconocido', () => {
   });
 });
 
-describe('CaseDetail: los 7 casos completos y la plantilla corta', () => {
+describe('CaseDetail: los 6 casos completos y la plantilla corta', () => {
   usarCasoCorto();
   // Los casos completos se leen de content.casos al definir el describe, antes de que beforeEach agregue el de prueba.
   const completos = content.casos.filter((c) => c.variante === 'completa');
@@ -174,7 +174,7 @@ describe('CaseDetail: los 7 casos completos y la plantilla corta', () => {
     expect(within(container.querySelector<HTMLElement>(`#${secciones.aprendizajes.id}`)!).getAllByRole('listitem').length).toBeGreaterThanOrEqual(2);
   });
 
-  it('la Plataforma, el agente de WhatsApp y la peluquería no muestran la fila de tarjetas de resultado; Dallas Note y la API sí', () => {
+  it('la Plataforma, el agente de WhatsApp y la peluquería no muestran la fila de tarjetas de resultado; Dallas Note sí', () => {
     for (const slug of ['plataforma-agentes-ia', 'agente-whatsapp-ferreteria', 'peluqueria-agente-ia']) {
       mostrarCaso(slug);
       expect(screen.queryByRole('list', { name: content.detalle.resultados }), slug).toBeNull();
@@ -182,12 +182,9 @@ describe('CaseDetail: los 7 casos completos y la plantilla corta', () => {
     }
     mostrarCaso('dallas-note');
     expect(within(screen.getByRole('list', { name: content.detalle.resultados })).getAllByRole('listitem')).toHaveLength(3);
-    cleanup();
-    mostrarCaso('api-usuarios-nestjs');
-    expect(within(screen.getByRole('list', { name: content.detalle.resultados })).getAllByRole('listitem')).toHaveLength(1);
   });
 
-  it('Siguiente caso recorre los 7 casos completos en el orden de content.casos y vuelve al Caso A', () => {
+  it('Siguiente caso recorre los 6 casos completos en el orden de content.casos y vuelve al Caso A', () => {
     for (const [i, caso] of completos.entries()) {
       mostrarCaso(caso.slug);
       const destino = completos[(i + 1) % completos.length].slug;
@@ -216,7 +213,7 @@ describe('CaseDetail: los 7 casos completos y la plantilla corta', () => {
     expect(forma(cortos[0].slug)).toEqual(forma(completos[0].slug));
   });
 
-  it('los 7 casos tienen h1 y título de la pestaña distintos', () => {
+  it('los 6 casos tienen h1 y título de la pestaña distintos', () => {
     const reales = content.casos.filter((caso) => caso !== CASO_CORTO);
     const h1 = reales.map((caso) => {
       mostrarCaso(caso.slug);
@@ -224,12 +221,12 @@ describe('CaseDetail: los 7 casos completos y la plantilla corta', () => {
       cleanup();
       return texto;
     });
-    expect(new Set(h1).size).toBe(7);
+    expect(new Set(h1).size).toBe(6);
     const titulos = reales.map((caso) => {
       const entradas = meta({ params: { slug: caso.slug } } as never) as { title?: string }[];
       return entradas.find((entrada) => entrada.title)?.title;
     });
     expect(titulos.every(Boolean)).toBe(true);
-    expect(new Set(titulos).size).toBe(7);
+    expect(new Set(titulos).size).toBe(6);
   });
 });

@@ -5,6 +5,7 @@ import Hero from '../components/sections/Hero';
 import Highlights from '../components/sections/Highlights';
 import Process from '../components/sections/Process';
 import Services from '../components/sections/Services';
+import Trajectory from '../components/sections/Trajectory';
 import { content } from '../content';
 import { metaPagina } from '../lib/meta';
 
@@ -16,7 +17,7 @@ export function meta() {
   });
 }
 
-// Orden final del Inicio (sec R1). El pie vive en root.tsx, así que no figura acá.
+// Orden final del Inicio (sec R1, con Trayectoria justo antes de Sobre mí). El pie vive en root.tsx, así que no figura acá.
 export default function Home() {
   return (
     <>
@@ -25,6 +26,7 @@ export default function Home() {
       <Services />
       <Cases />
       <Process />
+      <Trajectory />
       <About />
       <Contact />
     </>

@@ -15,14 +15,16 @@ describe('Highlights', () => {
     expect(tarjetas[0]).toHaveTextContent('652');
     expect(tarjetas[0]).toHaveTextContent('6,5 minutos');
     expect(tarjetas[1]).toHaveTextContent('4+ años');
-    expect(tarjetas[2]).toHaveTextContent('Tech Lead');
+    expect(tarjetas[2]).toHaveTextContent('Líder de Tecnología React');
     expect(tarjetas[3]).toHaveTextContent('Multiempresa');
   });
 
-  it('solo "4+ años" sigue sin confirmar y lleva el marcador COMPLETAR (content R8)', () => {
+  it('los 4 datos están confirmados: ninguna tarjeta lleva el marcador COMPLETAR ni usa "Tech Lead"', () => {
     mostrarConTema(<Highlights />);
     const tarjetas = screen.getAllByRole('listitem');
-    expect(tarjetas[1]).toHaveTextContent(COMPLETAR);
-    for (const i of [0, 2, 3]) expect(tarjetas[i]).not.toHaveTextContent(COMPLETAR);
+    for (const tarjeta of tarjetas) {
+      expect(tarjeta).not.toHaveTextContent(COMPLETAR);
+      expect(tarjeta).not.toHaveTextContent(/Tech Lead/i);
+    }
   });
 });

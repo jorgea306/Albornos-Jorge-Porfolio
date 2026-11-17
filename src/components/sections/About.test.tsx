@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { content } from '../../content';
 import { mostrarConTema } from '../../test/render';
@@ -9,10 +9,12 @@ const fotoReal = { ...sobreMi.foto, pendiente: false };
 const cvReal = { ...sobreMi.cv, pendiente: false };
 
 describe('About', () => {
-  it('muestra el encabezado, dos párrafos que nombran a Extrados y a Global, y no tiene sección Experiencia', () => {
+  it('muestra el encabezado, el título técnico y dos párrafos breves que nombran a Extrados y a Global', () => {
     mostrarConTema(<About />);
-    expect(screen.getByText('04 / SOBRE MÍ')).toBeInTheDocument();
+    expect(screen.getByText('05 / SOBRE MÍ')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Jorge Albornos' })).toBeInTheDocument();
+    // El título aparece dos veces: como subtítulo de la sección y como primer estudio de la Formación.
+    expect(screen.getAllByText('Técnico Superior en Desarrollo de Software')).toHaveLength(2);
     expect(sobreMi.parrafos).toHaveLength(2);
     for (const parrafo of sobreMi.parrafos) expect(screen.getByText(parrafo)).toBeInTheDocument();
     expect(sobreMi.parrafos.join(' ')).toContain('Extrados');
@@ -20,6 +22,30 @@ describe('About', () => {
     // La experiencia en Extrados terminó en marzo de 2026: no puede quedar en presente.
     expect(sobreMi.parrafos.join(' ')).not.toMatch(/En Extrados desarrollo/);
     expect(screen.queryByText(/experiencia/i)).not.toBeInTheDocument();
+  });
+
+  it('la bio es breve, apunta a la Trayectoria y no repite cargos ni fechas de cada empresa', () => {
+    const bio = sobreMi.parrafos.join(' ');
+    expect(bio).toContain('Trayectoria');
+    expect(bio).not.toMatch(/Líder de Tecnología|Tech Lead|code reviews|marzo de 2026|septiembre de 2026/);
+    expect(bio.length).toBeLessThan(450);
+  });
+
+  it('muestra la Formación con 4 estudios, cada uno con su institución, en una lista bajo un h3', () => {
+    const { container } = mostrarConTema(<About />);
+    const { formacion } = sobreMi;
+    expect(screen.getByRole('heading', { level: 3, name: 'Formación' })).toBeInTheDocument();
+    expect(formacion.items).toHaveLength(4);
+    const lista = screen.getByRole('heading', { level: 3, name: 'Formación' }).nextElementSibling as HTMLElement;
+    expect(lista.tagName).toBe('UL');
+    const filas = within(lista).getAllByRole('listitem');
+    expect(filas).toHaveLength(4);
+    for (const [i, estudio] of formacion.items.entries()) {
+      expect(filas[i]).toHaveTextContent(estudio.titulo);
+      expect(filas[i]).toHaveTextContent(estudio.institucion);
+    }
+    expect(filas[0]).toHaveTextContent('2016–2019');
+    expect(container.querySelectorAll('h2')).toHaveLength(1);
   });
 
   it('enlaza GitHub al perfil y LinkedIn a la URL de content.ts', () => {
@@ -52,5 +78,9 @@ describe('About', () => {
     mostrarConTema(<About />);
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 3, name: content.inicio.stack.titulo })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+      'Formación',
+      content.inicio.stack.titulo,
+    ]);
   });
 });

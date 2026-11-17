@@ -11,6 +11,7 @@ const ANCLA = {
   servicios: 'servicios',
   casos: 'casos',
   proceso: 'proceso',
+  trayectoria: 'trayectoria',
   sobreMi: 'sobre-mi',
   contacto: 'contacto',
 } satisfies Record<string, Ancla>;
@@ -61,6 +62,7 @@ export const content: Contenido = {
       { texto: 'Servicios', ancla: ANCLA.servicios },
       { texto: 'Casos', ancla: ANCLA.casos },
       { texto: 'Proceso', ancla: ANCLA.proceso },
+      { texto: 'Trayectoria', ancla: ANCLA.trayectoria },
       { texto: 'Sobre mí', ancla: ANCLA.sobreMi },
     ],
     hablemos: 'Hablemos',
@@ -71,7 +73,7 @@ export const content: Contenido = {
     migas: { etiqueta: 'Migas de pan', casos: 'Casos' },
   },
   redes: {
-    linkedin: { texto: 'LinkedIn', url: COMPLETAR },
+    linkedin: { texto: 'LinkedIn', url: 'https://linkedin.com/in/jorge-albornos' },
     github: { texto: 'GitHub', url: 'https://github.com/jorgea306' },
   },
   inicio: {
@@ -100,13 +102,13 @@ export const content: Contenido = {
         ],
       },
     },
-    // "Tech Lead" y "Multiempresa" están confirmados por Jorge. "4+ años" sigue con COMPLETAR (falta el mes de ingreso a Extrados) y npm run verify lo marca.
+    // Datos confirmados por Jorge: "4+ años" sale de febrero de 2022 (ingreso a Extrados) y el cargo es "Líder de Tecnología React".
     destacados: {
       etiqueta: 'Datos destacados',
       items: [
         { valor: '652', descripcion: 'productos cargados en 6,5 minutos con un script' },
-        { valor: `4+ años ${COMPLETAR}`, descripcion: 'desarrollando software en producción' },
-        { valor: 'Tech Lead', descripcion: 'experiencia liderando el frontend en React' },
+        { valor: '4+ años', descripcion: 'desarrollando software en producción' },
+        { valor: 'Líder de Tecnología React', descripcion: 'a cargo de un equipo de frontend de 3 desarrolladores' },
         { valor: 'Multiempresa', descripcion: 'agentes con datos aislados y acciones auditadas' },
       ],
     },
@@ -187,15 +189,103 @@ export const content: Contenido = {
         },
       ],
     },
-    // Bio con la experiencia en Extrados y Global (texto de Jorge, 2026-11-09). Siguen con COMPLETAR el mes de ingreso en 2022 y lo que hace hoy (después de septiembre de 2026), así npm run verify bloquea la publicación. El título técnico y los archivos de foto y CV siguen pendientes.
+    // Experiencia laboral completa en dos empresas (datos de Jorge, 2026-11-16). Las empresas se nombran; los clientes finales nunca.
+    // Empresas y cargos van del más reciente al más antiguo. Cada logro está escrito como beneficio para un dueño de negocio.
+    trayectoria: {
+      id: ANCLA.trayectoria,
+      encabezado: {
+        etiqueta: '04 / TRAYECTORIA',
+        titulo: 'Trayectoria',
+        bajada:
+          'Más de 4 años desarrollando software en JavaScript y TypeScript: empecé en frontend con React, lideré un equipo y hoy me especializo en backend y en agentes de IA. Actualmente trabajo como freelance.',
+      },
+      empresas: [
+        {
+          nombre: 'Global',
+          rubro: 'Plataforma de agentes de IA para empresas',
+          periodo: 'Marzo – septiembre de 2026',
+          cargos: [
+            {
+              titulo: 'Desarrollador Backend y Agentes de IA',
+              periodo: 'Marzo – septiembre de 2026',
+              logros: [
+                'Convertí un motor de IA externo en un producto que las empresas pueden usar, con la lógica de negocio y la coordinación de los agentes desarrolladas en NestJS.',
+                'Cada empresa cliente accede solo a sus propios datos: lo resolví con una arquitectura multiempresa (multi-tenant) y controles de acceso en cada consulta.',
+                'Los agentes ejecutan tareas reales a través de herramientas (tool calling) conectadas con clientes, contactos, calendario y tareas, y cada acción queda registrada para auditarla.',
+                'Sumé resumen automático y clasificación de casos con métricas de control, avisos automáticos entre sistemas (webhooks) y pantallas en React para configurar y ver los agentes.',
+              ],
+            },
+          ],
+          stack: ['NestJS', 'TypeScript', 'Node.js', 'React', 'LLMs', 'Tool calling', 'Multi-tenant', 'Webhooks'],
+        },
+        {
+          nombre: 'Extrados Software Technology',
+          rubro: 'Fábrica de software (desarrolla sistemas a medida para otras empresas)',
+          periodo: 'Febrero de 2022 – marzo de 2026',
+          cargos: [
+            {
+              titulo: 'Líder de Tecnología React',
+              periodo: 'Enero de 2025 – marzo de 2026',
+              logros: [
+                'Lideré un equipo de frontend de 3 desarrolladores: revisé su código, resolví dudas técnicas y los acompañé cada día para sostener la calidad de las entregas.',
+                'Unifiqué las funciones y los estilos compartidos del frontend, lo que ahorró tiempo de desarrollo y mejoró la calidad.',
+                'Di clases de React en la academia interna de la empresa.',
+                'Incorporé asistentes de IA al flujo del equipo con desarrollo guiado por especificación (SDD: primero se escribe qué debe hacer el sistema y después se construye), con la herramienta Gentle AI, para mejorar la productividad.',
+              ],
+            },
+            {
+              titulo: 'Desarrollador Full Stack',
+              periodo: 'Febrero de 2022 – enero de 2025',
+              logros: [
+                'Trabajé en equipos de 3 a 6 personas con Scrum (entregas parciales en ciclos de 1 a 2 semanas), para que el cliente viera avances seguidos.',
+                'Desarrollé el backend siempre con NestJS y el frontend con React; en un proyecto usé Vue 2.',
+                'Participé en proyectos de rubros muy distintos: desde una plataforma web y un sistema de cobros hasta una red social.',
+              ],
+            },
+          ],
+          proyectos: [
+            { rubro: 'Plataforma web para una federación de vuelo', rol: 'Frontend', tecnologia: 'React' },
+            { rubro: 'Sistema de cobros con Posnet para una empresa de Perú', rol: 'Frontend', tecnologia: 'Vue 2' },
+            {
+              rubro: 'Red social de servicios (búsqueda de servicios técnicos, como reparación de aires acondicionados)',
+              rol: 'Backend',
+              tecnologia: 'NestJS',
+            },
+            { rubro: 'Red social', rol: 'Full stack', tecnologia: 'React y NestJS' },
+            { rubro: 'Plataforma web para una prepaga médica', rol: 'Frontend', tecnologia: 'React' },
+            { rubro: 'Landing page para una empresa de productos químicos', rol: 'Frontend', tecnologia: 'React' },
+          ],
+          stack: ['React', 'Redux', 'Vue 2', 'TypeScript', 'NestJS', 'TypeORM', 'MySQL', 'MongoDB', 'AWS EC2'],
+        },
+      ],
+      rotulos: {
+        proyectos: 'Tipos de proyecto (clientes confidenciales)',
+        stack: 'Tecnologías',
+        confidencial: 'Clientes confidenciales: sin nombres ni capturas.',
+      },
+    },
+    // La experiencia en detalle vive en Trayectoria; la bio queda breve y no repite fechas ni cargos. Siguen pendientes los archivos de foto y CV.
     sobreMi: {
       id: ANCLA.sobreMi,
-      encabezado: { etiqueta: '04 / SOBRE MÍ', titulo: 'Jorge Albornos' },
-      subtitulo: `Técnico Superior en Desarrollo de Software ${COMPLETAR}`,
+      encabezado: { etiqueta: '05 / SOBRE MÍ', titulo: 'Jorge Albornos' },
+      subtitulo: 'Técnico Superior en Desarrollo de Software',
       parrafos: [
-        `Soy desarrollador full stack y trabajo desde Córdoba, Argentina. Entre 2022 (mes de ingreso: ${COMPLETAR}) y marzo de 2026 trabajé en Extrados Software Technology: entré como Full Stack Developer y llegué a React Tech Lead, coordinando el equipo de frontend, haciendo code reviews, definiendo la arquitectura y acompañando a otros desarrolladores. Después, hasta septiembre de 2026, en Global armé el backend de una plataforma de agentes de IA con NestJS y TypeScript.`,
-        `Hoy me dedico sobre todo a agentes de IA que usan herramientas y dejan registro de cada acción, y a automatizar tareas repetitivas para que un equipo recupere horas de trabajo. ${COMPLETAR}`,
+        'Soy desarrollador full stack y trabajo desde Córdoba, Argentina. Desde febrero de 2022 desarrollo software: pasé por Extrados Software Technology y por Global. El recorrido completo está en la sección Trayectoria.',
+        'Hoy trabajo como freelance y me dedico sobre todo a agentes de IA que usan herramientas y dejan registro de cada acción, y a automatizar tareas repetitivas para que un equipo recupere horas de trabajo.',
       ],
+      formacion: {
+        titulo: 'Formación',
+        items: [
+          {
+            titulo: 'Técnico Superior en Desarrollo de Software',
+            institucion: 'Instituto Superior General San Martín',
+            periodo: '2016–2019',
+          },
+          { titulo: 'PILIS (Programa de Inclusión Laboral en la Industria del Software)', institucion: 'Clúster Tecnológico Catamarca', periodo: '2020' },
+          { titulo: 'Metodologías Ágiles', institucion: 'INCLUIT', periodo: '2020' },
+          { titulo: 'Introducción a la Programación (Python)', institucion: 'Universidad Nacional de Catamarca' },
+        ],
+      },
       foto: {
         tipo: 'imagen',
         archivo: 'retrato.webp',
@@ -206,18 +296,48 @@ export const content: Contenido = {
       },
       cv: { archivo: 'cv-jorge-albornos.pdf', texto: 'Descargar CV', pendiente: true },
     },
-    // Orden de la spec (sec R10): Backend, IA, Frontend, Datos, Cloud.
+    // Orden de la spec (sec R10): Backend, IA, Frontend, Datos, Cloud. Metodologías se suma al final (habilidades de Jorge, 2026-11-16).
     stack: {
       titulo: 'Stack',
       grupos: [
-        { titulo: 'Backend', tecnologias: ['Node.js', 'NestJS', 'TypeScript', 'TypeORM', 'JWT y OAuth2'] },
+        { titulo: 'Backend', tecnologias: ['Node.js', 'NestJS', 'TypeScript', 'APIs REST', 'TypeORM', 'JWT y OAuth2'] },
         {
           titulo: 'IA',
-          tecnologias: ['Agentes con herramientas', 'Webhooks', 'Auditoría de acciones', 'Multiempresa'],
+          tecnologias: [
+            'Agentes con herramientas',
+            'Orquestación de agentes',
+            'Integración de LLMs por API',
+            'Webhooks',
+            'Auditoría de acciones',
+            'Multiempresa',
+            'Desarrollo guiado por especificación',
+            'Claude Code',
+            'Gemini',
+            'GitHub Copilot',
+          ],
         },
-        { titulo: 'Frontend', tecnologias: ['React', 'TypeScript', 'Material UI', 'React Router'] },
+        {
+          titulo: 'Frontend',
+          tecnologias: [
+            'React',
+            'Redux Toolkit',
+            'Context API y Hooks',
+            'Vue.js',
+            'TypeScript',
+            'JavaScript (ES6+)',
+            'HTML5 y CSS3',
+            'Material UI',
+            'Styled Components',
+            'React Router',
+            'Diseño responsivo',
+          ],
+        },
         { titulo: 'Datos', tecnologias: ['MySQL', 'MongoDB', 'Firebase'] },
-        { titulo: 'Cloud', tecnologias: ['AWS EC2', 'Vercel'] },
+        {
+          titulo: 'Cloud y herramientas',
+          tecnologias: ['AWS EC2', 'Vercel', 'Certificados SSL/TLS', 'Git', 'GitHub y GitLab', 'Postman'],
+        },
+        { titulo: 'Metodologías', tecnologias: ['Scrum', 'Code reviews', 'Mentoría', 'Principios SOLID'] },
       ],
     },
     contacto: {
@@ -260,7 +380,7 @@ export const content: Contenido = {
     cta: { pregunta: '¿Tenés un problema parecido?', accion: 'Hablemos →' },
   },
   // El orden de este arreglo es el orden de las tarjetas del Inicio y de "Siguiente caso":
-  // Caso A (destacado), Dallas Note, Plataforma de agentes y API de usuarios; después los "en desarrollo" (Laboratorio):
+  // Caso A (destacado), Dallas Note, Plataforma de agentes; después los "en desarrollo" (Laboratorio):
   // primero la carga de visitas y contactos y al final el agente de WhatsApp y la peluquería (los tres con detalle completo).
   casos: [
     casoBase({
@@ -444,53 +564,6 @@ export const content: Contenido = {
         },
       },
       // Sin cifras publicables: no hay `resultados` y la página no muestra la fila de tarjetas.
-      aprendizajes: [COMPLETAR, COMPLETAR],
-    }),
-    casoBase({
-      slug: 'api-usuarios-nestjs',
-      titulo: 'API de usuarios con NestJS',
-      resumen: 'API REST para gestionar usuarios, hecha con NestJS y MongoDB y documentada con Swagger.',
-      estado: 'publicado',
-      variante: 'completa',
-      chips: ['NestJS', 'MongoDB', 'Swagger'],
-      imagenTarjeta: imagenTarjeta('Documentación Swagger de la API de usuarios'),
-      tituloLargo: 'Una API de usuarios ordenada, segura y documentada',
-      bajada: 'API REST para gestionar usuarios, hecha con NestJS y MongoDB y documentada con Swagger.',
-      metadatos: {
-        rol: 'Desarrollo completo',
-        stack: ['NestJS', 'TypeScript', 'MongoDB', 'Swagger'],
-        duracion: COMPLETAR,
-        estado: COMPLETAR,
-      },
-      problema:
-        'Casi cualquier sistema necesita registrar usuarios, validar sus datos y controlar quién accede a qué. Hacerlo de forma improvisada deja huecos de seguridad y endpoints que nadie más sabe cómo usar.',
-      solucion: [
-        'NestJS con módulos, controladores y servicios separados, para que cada parte tenga una sola responsabilidad.',
-        'Validación de los datos de entrada con DTOs antes de que lleguen a la base.',
-        `MongoDB para guardar los usuarios. ${COMPLETAR}`,
-        'Documentación automática con Swagger: cualquiera puede probar los endpoints desde el navegador.',
-        COMPLETAR,
-      ],
-      arquitectura: {
-        diagrama: 'api-usuarios',
-        descripcion: 'Flujo de una llamada: el cliente llama, el DTO valida, el servicio consulta MongoDB y Swagger documenta.',
-        etiquetas: {
-          titulo: 'Diagrama del flujo de la API de usuarios',
-          cliente: 'Cliente',
-          clienteDetalle1: 'Llama a un endpoint: crear,',
-          clienteDetalle2: 'listar, editar o borrar usuarios',
-          validacion: 'Validación',
-          validacionDetalle: 'El DTO revisa los datos',
-          servicio: 'Servicio (MongoDB)',
-          servicioDetalle1: 'Aplica la lógica y',
-          servicioDetalle2: 'consulta MongoDB',
-          swagger: 'Swagger',
-          swaggerDetalle1: 'Documenta cada endpoint',
-          swaggerDetalle2: 'con ejemplos',
-        },
-      },
-      // El texto fuente no trae números para este caso: la tarjeta queda como pendiente.
-      resultados: [{ valor: COMPLETAR, etiqueta: COMPLETAR, tipo: 'medido' }],
       aprendizajes: [COMPLETAR, COMPLETAR],
     }),
     // Caso en desarrollo con variante completa: va al Laboratorio del Inicio y tiene detalle completo.

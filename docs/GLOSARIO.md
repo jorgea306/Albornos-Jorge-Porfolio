@@ -40,8 +40,16 @@ Términos técnicos que aparecen en los artefactos del portfolio, explicados con
 | Desajuste de hidratación | Diferencia entre el HTML prerenderizado y lo que React dibuja en el navegador la primera vez; React avisa con un error. `useSeccionActiva.ts` lo evita arrancando siempre en la primera sección y cambiando recién dentro de `useEffect`. |
 | Navegación circular | Recorrido en el que, después del último elemento, se vuelve al primero. `getSiguienteCaso()` lo usa para que "Siguiente caso" del último caso completo lleve al Caso A. |
 | Multiempresa (multi-tenant) | Diseño en el que una misma plataforma atiende a varias empresas con sus datos separados. El caso `plataforma-agentes-ia` lo explica sin datos de clientes. |
-| DTO (Data Transfer Object, objeto de transferencia de datos) | Clase que describe la forma de los datos que entran a un endpoint y los valida antes de tocar la base. Aparece en el caso `api-usuarios-nestjs`. |
 | Monorepo | Un solo repositorio con varias aplicaciones. En Dallas Note, la API y la web viven juntas y comparten tipos de TypeScript. |
 | SVG con `role="img"` | Dibujo vectorial que el lector de pantalla trata como una imagen y nombra con su `<title>` y `<desc>`. `DiagramaVertical.tsx` lo usa para que el orden de los pasos se entienda sin ver el dibujo. |
 | Borrado lógico (soft delete) | Marcar un registro como borrado sin eliminarlo de la base, para poder recuperarlo. El caso `carga-visitas-contactos` lo usa en los contactos. |
 | Aislamiento por usuario | Regla que limita cada consulta a los datos del usuario que la hace. En `carga-visitas-contactos`, un vendedor ve solo sus contactos y el administrador ve todos. |
+| Fábrica de software (software factory) | Empresa que desarrolla sistemas a medida para otras empresas. Así se describe a Extrados Software Technology en `trayectoria` de `src/content.ts`. |
+| LLM (Large Language Model, modelo de lenguaje grande) | Modelo de IA que entiende y genera texto, como Claude o Gemini. Aparece en la tecnología de Global dentro de `trayectoria` y en el grupo IA del Stack. |
+| Tool calling (llamado a herramientas) | Capacidad del agente de IA de pedir que se ejecute una función definida en el backend, como buscar un cliente, en lugar de solo responder texto. Se menciona en el logro de Global de `Trajectory.tsx`. |
+| Webhook | Aviso automático que un sistema envía a otro cuando ocurre un evento. En Global, los webhooks conectan al agente con los sistemas de cada empresa. |
+| SDD (Spec-Driven Development, desarrollo guiado por especificación) | Forma de trabajar en la que primero se escribe qué debe hacer el sistema y después se construye a partir de eso. En Extrados, Jorge la incorporó al equipo con asistentes de IA. |
+| Scrum | Método de trabajo en equipo con entregas parciales en ciclos cortos llamados sprints. En Extrados los sprints duraban de 1 a 2 semanas. |
+| Code review (revisión de código) | Un desarrollador lee el código de otro antes de incorporarlo, para detectar errores y mantener un estilo común. Es parte del cargo de Líder de Tecnología React en `trayectoria`. |
+| Principios SOLID | Cinco reglas para escribir código que sea fácil de cambiar sin romper lo que ya funciona. Figuran como chip del grupo Metodologías en `stack`. |
+| Línea de tiempo accesible | Lista ordenada (`<ol>`) cuyo orden lo da el HTML, no el JavaScript; la línea y los puntos son solo decoración con CSS. `Trajectory.tsx` la usa para las empresas de Trayectoria. |
