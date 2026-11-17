@@ -20,7 +20,7 @@ Términos técnicos que aparecen en los artefactos del portfolio, explicados con
 | Modo framework (React Router) | Forma de usar React Router donde también maneja el build y el prerender, con `react-router.config.ts` y `src/routes.ts`. Es lo que permite declarar el título de `/casos/dallas-note` con la función `meta`. |
 | Spike de verificación | Prueba corta y con tiempo límite para confirmar algo no verificado antes de construir encima. Ejemplo: la primera tarea del slice 1 confirma que el HTML de `/` sale con el CSS de Emotion. |
 | Carga diferida | Pedir un archivo recién cuando hace falta. Ejemplo: los videos de `/casos/dallas-note` usan `preload="none"` y solo muestran su póster hasta que el usuario toca reproducir. |
-| Vitest y Testing Library | Herramientas de pruebas automáticas: Vitest ejecuta las pruebas y Testing Library renderiza componentes como los usa una persona. Ejemplo: probar que `CaseDetail` no muestra diagrama en un caso "En desarrollo". |
+| Vitest y Testing Library | Herramientas de pruebas automáticas: Vitest ejecuta las pruebas y Testing Library renderiza componentes como los usa una persona. Ejemplo: probar que `CaseDetail` no muestra diagrama en un caso "En construcción". |
 | Placeholder `[COMPLETAR]` | Marca en `src/content.ts` o imagen provisoria que indica un dato o captura que Jorge todavía tiene que cargar. |
 | Contraste AA | Nivel mínimo de las pautas de accesibilidad WCAG: el texto normal necesita una relación de 4,5:1 con su fondo. `src/theme.test.ts` lo mide para cada par de colores, como el botón principal sobre la crema. |
 | Fuente variable | Un solo archivo de fuente que contiene todos los pesos. Ejemplo: `@fontsource-variable/inter` sirve los pesos 400, 500 y 600 de Inter con una sola descarga. |

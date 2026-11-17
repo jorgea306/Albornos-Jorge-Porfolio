@@ -68,12 +68,26 @@ describe('content.ts', () => {
     expect(casoA.solucion.length).toBeGreaterThan(0);
   });
 
-  it('el Caso A tiene Rol y Estado escritos y la Duración pendiente; el Estado de los casos en desarrollo está escrito', () => {
+  it('el Caso A tiene Rol y Estado escritos; el Estado de los casos en desarrollo es "En construcción"', () => {
     const { metadatos } = getCaseBySlug('carga-masiva-productos')!;
-    expect([metadatos.rol, metadatos.duracion, metadatos.estado]).toEqual(['Desarrollo completo', COMPLETAR, 'En uso']);
+    expect([metadatos.rol, metadatos.estado]).toEqual(['Desarrollo completo', 'En uso']);
     for (const caso of content.casos.filter((c) => c.estado === 'en-desarrollo')) {
-      expect(caso.metadatos.estado, caso.slug).toBe('En desarrollo');
+      expect(caso.metadatos.estado, caso.slug).toBe('En construcción');
     }
+  });
+
+  it('el Laboratorio rotula sus casos como "EN CONSTRUCCIÓN" y ningún rótulo del sitio dice "En desarrollo"', () => {
+    expect(content.inicio.casos.laboratorio.etiqueta).toBe('EN CONSTRUCCIÓN');
+    // Se busca el rótulo exacto: "Técnico Superior en Desarrollo de Software" es un título y no se toca.
+    expect(JSON.stringify(content)).not.toMatch(/"EN DESARROLLO"|"En desarrollo"/);
+  });
+
+  it('ningún caso lleva duración: los metadatos son solo Rol, Stack y Estado', () => {
+    for (const caso of content.casos) {
+      expect(Object.keys(caso.metadatos).sort(), caso.slug).toEqual(['estado', 'rol', 'stack']);
+    }
+    expect(Object.keys(content.detalle.metadatos).sort()).toEqual(['estado', 'rol', 'stack']);
+    expect(JSON.stringify(content)).not.toMatch(/duraci[oó]n/i);
   });
 
   it('las 2 tarjetas del Inicio tienen espacio de imagen y chips; los casos en desarrollo no', () => {
@@ -337,13 +351,14 @@ describe('casos completos y cortos', () => {
     expect(completos.map((c) => c.slug)).toEqual(COMPLETOS);
   });
 
-  it.each(COMPLETOS)('%s tiene arquitectura, al menos 2 aprendizajes y los 4 metadatos', (slug) => {
+  it.each(COMPLETOS)('%s tiene arquitectura, al menos 2 aprendizajes y los 3 metadatos', (slug) => {
     const caso = getCaseBySlug(slug)!;
     expect(caso.arquitectura, slug).toBeDefined();
     expect(caso.aprendizajes.length, slug).toBeGreaterThanOrEqual(2);
-    const { rol, stack, duracion, estado } = caso.metadatos;
-    expect([rol, duracion, estado].every((dato) => dato.trim() !== ''), slug).toBe(true);
-    expect(stack.length, slug).toBeGreaterThan(0);
+    const { rol, stack, estado } = caso.metadatos;
+    expect([rol, estado].every((dato) => dato.trim() !== ''), slug).toBe(true);
+    // El stack del agente de WhatsApp se publica más adelante: la cabecera omite la fila mientras esté vacío.
+    if (slug !== 'agente-whatsapp-ferreteria') expect(stack.length, slug).toBeGreaterThan(0);
     expect(caso.solucion.length, slug).toBeGreaterThan(0);
   });
 
@@ -374,7 +389,6 @@ describe('casos completos y cortos', () => {
     expect(dallas.aprendizajes[0]).toContain(COMPLETAR);
     const plataforma = getCaseBySlug('plataforma-agentes-ia')!;
     expect(plataforma.solucion.find((d) => d.includes('JWT'))).toContain(COMPLETAR);
-    expect(plataforma.metadatos.duracion).toBe('Marzo – septiembre de 2026');
     expect(plataforma.metadatos.stack).toContain(COMPLETAR);
   });
 
@@ -386,31 +400,29 @@ describe('casos completos y cortos', () => {
     expect(texto).not.toMatch(/SIC|CRM core/);
   });
 
-  it('Carga de visitas y contactos está en desarrollo con detalle completo, 2 métricas y todo lo a confirmar con COMPLETAR', () => {
+  it('Carga de visitas y contactos está en construcción con detalle completo, sin cifras y con lo a confirmar en COMPLETAR', () => {
     const caso = getCaseBySlug('carga-visitas-contactos')!;
-    expect([caso.estado, caso.variante, caso.metadatos.estado]).toEqual(['en-desarrollo', 'completa', 'En desarrollo']);
+    expect([caso.estado, caso.variante, caso.metadatos.estado]).toEqual(['en-desarrollo', 'completa', 'En construcción']);
     expect(caso.imagenTarjeta).toBeUndefined();
     expect(caso.arquitectura?.diagrama).toBe('carga-visitas');
-    expect(caso.resultados?.map((m) => m.valor)).toEqual(['2', '188']);
-    for (const metrica of caso.resultados!) expect(metrica.etiqueta).toContain(COMPLETAR);
+    expect(caso.resultados).toBeUndefined();
     for (const aprendizaje of caso.aprendizajes) expect(aprendizaje).toContain(COMPLETAR);
-    expect([caso.metadatos.rol, caso.metadatos.duracion].every((d) => d.includes(COMPLETAR))).toBe(true);
+    expect(caso.metadatos.rol).toContain(COMPLETAR);
     expect(caso.solucion).toHaveLength(7);
   });
 
-  it('el agente de WhatsApp y la peluquería están en desarrollo con detalle completo, sin tarjetas de resultado y con lo pendiente en COMPLETAR', () => {
+  it('el agente de WhatsApp y la peluquería están en construcción con detalle completo, sin tarjetas de resultado y con lo pendiente en COMPLETAR', () => {
     for (const slug of ['agente-whatsapp-ferreteria', 'peluqueria-agente-ia']) {
       const caso = getCaseBySlug(slug)!;
-      expect([caso.estado, caso.variante, caso.metadatos.estado], slug).toEqual(['en-desarrollo', 'completa', 'En desarrollo']);
+      expect([caso.estado, caso.variante, caso.metadatos.estado], slug).toEqual(['en-desarrollo', 'completa', 'En construcción']);
       expect(caso.imagenTarjeta, slug).toBeUndefined();
       expect(caso.resultados, slug).toBeUndefined();
-      expect(caso.metadatos.duracion, slug).toBe(COMPLETAR);
     }
     const whatsapp = getCaseBySlug('agente-whatsapp-ferreteria')!;
     expect(whatsapp.arquitectura?.diagrama).toBe('agente-whatsapp');
-    expect(whatsapp.metadatos.stack).toEqual([COMPLETAR]);
-    expect(whatsapp.solucion).toHaveLength(3);
-    expect(whatsapp.solucion[2]).toContain(COMPLETAR);
+    expect(whatsapp.metadatos.stack).toEqual([]);
+    expect(whatsapp.solucion).toHaveLength(2);
+    expect(whatsapp.solucion.join(' ')).not.toMatch(/deriva|persona/i);
     expect(whatsapp.aprendizajes[0]).toContain('Meta revisa y aprueba cada alta');
     expect(whatsapp.aprendizajes[1]).toBe(COMPLETAR);
     expect(JSON.stringify(whatsapp)).toContain('ferretería ficticia');

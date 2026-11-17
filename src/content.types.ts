@@ -19,8 +19,8 @@ export interface Metrica {
 // Fila de datos bajo el título del detalle. Un dato desconocido lleva COMPLETAR.
 export interface MetadatosCaso {
   rol: string;
+  // Vacío = todavía no se publica: la cabecera omite la fila "Stack".
   stack: string[];
-  duracion: string;
   estado: string;
 }
 
@@ -301,7 +301,7 @@ export interface SeccionDetalle {
 // Textos fijos de la plantilla de detalle de caso. El número de cada artículo sale de su posición.
 export interface TextosDetalle {
   // Etiquetas de la fila de metadatos.
-  metadatos: { rol: string; stack: string; duracion: string; estado: string };
+  metadatos: { rol: string; stack: string; estado: string };
   // Nombre accesible de la fila de tarjetas de resultado.
   resultados: string;
   // Rótulo que acompaña a la métrica de tipo `estimado`.

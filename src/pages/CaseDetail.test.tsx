@@ -107,9 +107,10 @@ describe('CaseDetail: Caso A (plantilla completa)', () => {
     }
   });
 
-  it('muestra los 4 metadatos, al menos 2 aprendizajes, el terminal y el diagrama de 3 cajas', () => {
+  it('muestra los 3 metadatos (sin Duración), al menos 2 aprendizajes, el terminal y el diagrama de 3 cajas', () => {
     const { container } = mostrarCaso(casoA.slug);
     for (const rotulo of Object.values(content.detalle.metadatos)) expect(screen.getByText(rotulo)).toBeInTheDocument();
+    expect(screen.queryByText(/duraci[oó]n/i)).toBeNull();
     const aprendizajes = container.querySelector<HTMLElement>(`#${secciones.aprendizajes.id}`)!;
     expect(within(aprendizajes).getAllByRole('listitem').length).toBeGreaterThanOrEqual(2);
     expect(container.querySelector(`#${secciones.solucion.id}`)).toHaveTextContent('node cargar-productos.js planilla.xlsx');
@@ -182,6 +183,17 @@ describe('CaseDetail: los 6 casos completos y la plantilla corta', () => {
     }
     mostrarCaso('dallas-note');
     expect(within(screen.getByRole('list', { name: content.detalle.resultados })).getAllByRole('listitem')).toHaveLength(3);
+  });
+
+  it('ningún detalle muestra "Duración"; el agente de WhatsApp omite la fila Stack y los 3 casos en desarrollo dicen "En construcción"', () => {
+    for (const caso of completos) {
+      mostrarCaso(caso.slug);
+      expect(screen.queryByText(/duraci[oó]n/i), caso.slug).toBeNull();
+      const tieneStack = screen.queryByText(content.detalle.metadatos.stack) !== null;
+      expect(tieneStack, caso.slug).toBe(caso.slug !== 'agente-whatsapp-ferreteria');
+      if (caso.estado === 'en-desarrollo') expect(screen.getByText('En construcción'), caso.slug).toBeInTheDocument();
+      cleanup();
+    }
   });
 
   it('Siguiente caso recorre los 6 casos completos en el orden de content.casos y vuelve al Caso A', () => {

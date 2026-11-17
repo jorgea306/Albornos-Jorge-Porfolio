@@ -3,6 +3,9 @@ import type { Ancla, Caso, Contenido, Medio } from './content.types';
 // Marca todo dato que falta. content.test.ts y, mas adelante, scripts/listar-pendientes.mjs lo buscan.
 export const COMPLETAR = '[COMPLETAR]';
 
+// Texto visible del estado de los casos 'en-desarrollo'. Se usa en la fila de metadatos del detalle.
+const ESTADO_EN_CONSTRUCCION = 'En construcción';
+
 const OG_GENERAL = '/og/general.png';
 
 // Anclas de las secciones del Inicio. La barra, el pie y los botones del Hero apuntan a ellas.
@@ -34,8 +37,7 @@ function casoBase(
     metadatos: {
       rol: COMPLETAR,
       stack: [],
-      duracion: COMPLETAR,
-      estado: datos.estado === 'en-desarrollo' ? 'En desarrollo' : COMPLETAR,
+      estado: datos.estado === 'en-desarrollo' ? ESTADO_EN_CONSTRUCCION : COMPLETAR,
     },
     problema: COMPLETAR,
     solucion: [],
@@ -162,7 +164,7 @@ export const content: Contenido = {
       leerCompleto: 'Leer el caso completo',
       verCaso: 'Ver caso',
       imagenPendiente: 'Captura pendiente',
-      laboratorio: { titulo: 'Laboratorio', etiqueta: 'EN DESARROLLO' },
+      laboratorio: { titulo: 'Laboratorio', etiqueta: 'EN CONSTRUCCIÓN' },
     },
     proceso: {
       id: ANCLA.proceso,
@@ -364,7 +366,7 @@ export const content: Contenido = {
     seoTitulo: 'Página no encontrada | Jorge Albornos',
   },
   detalle: {
-    metadatos: { rol: 'Rol', stack: 'Stack', duracion: 'Duración', estado: 'Estado' },
+    metadatos: { rol: 'Rol', stack: 'Stack', estado: 'Estado' },
     resultados: 'Resultados',
     estimado: 'Estimado',
     indice: 'En este caso',
@@ -399,11 +401,11 @@ export const content: Contenido = {
         resultado: '652 productos en 6,5 minutos',
       },
       progreso: { texto: 'planilla.xlsx · 2 columnas → 652 / 652 productos · 6,5 min', valor: 100 },
-      // Textos del detalle cargados desde el texto final de Jorge (2026-11-09). La duración sigue pendiente.
+      // Textos del detalle cargados desde el texto final de Jorge (2026-11-09).
       tituloLargo: 'De una planilla de dos columnas a una tienda online completa en minutos',
       bajada:
         'Un script de Node.js convierte una planilla de dos columnas en el catálogo completo de una tienda online: 652 productos en 6,5 minutos.',
-      metadatos: { rol: 'Desarrollo completo', stack: ['Node.js'], duracion: COMPLETAR, estado: 'En uso' },
+      metadatos: { rol: 'Desarrollo completo', stack: ['Node.js'], estado: 'En uso' },
       problema:
         'Una tienda online necesitaba publicar su catálogo de 652 productos. Cargarlos uno por uno desde el panel de la tienda llevaría unas 43,5 horas (estimado: 4 minutos por producto), y cualquier error de tipeo habría que corregirlo a mano.',
       solucion: [
@@ -469,7 +471,6 @@ export const content: Contenido = {
       metadatos: {
         rol: 'Proyecto propio · diseño, backend, frontend y deploy',
         stack: ['NestJS', 'Prisma', 'PostgreSQL', 'React', 'Vite', 'TypeScript'],
-        duracion: COMPLETAR,
         estado: COMPLETAR,
       },
       problema:
@@ -526,7 +527,6 @@ export const content: Contenido = {
       metadatos: {
         rol: 'Desarrollador backend y agentes de IA',
         stack: ['NestJS', 'TypeScript', 'Express/Node (servicios previos)', COMPLETAR],
-        duracion: 'Marzo – septiembre de 2026',
         estado: COMPLETAR,
       },
       problema:
@@ -566,8 +566,8 @@ export const content: Contenido = {
       // Sin cifras publicables: no hay `resultados` y la página no muestra la fila de tarjetas.
       aprendizajes: [COMPLETAR, COMPLETAR],
     }),
-    // Caso en desarrollo con variante completa: va al Laboratorio del Inicio y tiene detalle completo.
-    // Los datos que Jorge marcó como "a confirmar" llevan COMPLETAR. Sin volúmenes del negocio ni nombre interno del proyecto.
+    // Caso en construcción con variante completa: va al Laboratorio del Inicio y tiene detalle completo.
+    // Los datos que Jorge marcó como "a confirmar" llevan COMPLETAR. Sin cifras, volúmenes del negocio ni nombre interno del proyecto.
     casoBase({
       slug: 'carga-visitas-contactos',
       titulo: 'Carga de visitas y contactos',
@@ -581,8 +581,7 @@ export const content: Contenido = {
       metadatos: {
         rol: `${COMPLETAR} · diseño, backend y frontend`,
         stack: ['NestJS', 'Prisma', 'PostgreSQL (Neon)', 'React', 'TypeScript', 'Monorepo con pnpm'],
-        duracion: COMPLETAR,
-        estado: 'En desarrollo',
+        estado: ESTADO_EN_CONSTRUCCION,
       },
       problema:
         'Los vendedores registraban sus visitas y contactos sin un sistema central. El administrador no podía consultar lo que cargaba cada uno, y no había forma de asegurar que un vendedor no viera los contactos de otro.',
@@ -614,17 +613,10 @@ export const content: Contenido = {
           datosDetalle: 'Guarda los contactos y las visitas',
         },
       },
-      resultados: [
-        { valor: '2', etiqueta: `perfiles: administrador y vendedor ${COMPLETAR}`, tipo: 'medido' },
-        {
-          valor: '188',
-          etiqueta: `pruebas automáticas (93 unitarias y 95 de integración, al 6 de noviembre) ${COMPLETAR}`,
-          tipo: 'medido',
-        },
-      ],
+      // En construcción: sin cifras publicables, así que no hay `resultados` y la página no muestra la fila de tarjetas.
       aprendizajes: [
         `Centralizar la regla de "quién ve qué" en un único punto y probarla con un vendedor A, uno B y un administrador evita fugas de datos entre usuarios. ${COMPLETAR}`,
-        `Probar la conexión a Neon antes de armar el resto reveló que el arranque en frío tarda unos 2,4 segundos. ${COMPLETAR}`,
+        COMPLETAR,
       ],
     }),
     casoBase({
@@ -637,16 +629,15 @@ export const content: Contenido = {
       bajada: 'Demostración de un agente que atiende consultas por WhatsApp, probado con una ferretería ficticia.',
       metadatos: {
         rol: 'Proyecto propio',
-        stack: [COMPLETAR],
-        duracion: COMPLETAR,
-        estado: 'En desarrollo',
+        // Stack todavía sin publicar: la cabecera del detalle omite la fila "Stack" cuando está vacío.
+        stack: [],
+        estado: ESTADO_EN_CONSTRUCCION,
       },
       problema:
         'En un comercio chico, gran parte de los mensajes de WhatsApp son siempre las mismas preguntas: si hay stock, cuánto sale algo, a qué hora abren. Responderlas a mano interrumpe la atención en el mostrador y, fuera de horario, los clientes se quedan sin respuesta.',
       solucion: [
         'Un agente que entiende la consulta y usa herramientas para buscar productos, precios y horarios.',
         'Probado con una ferretería ficticia, con catálogo y preguntas de ejemplo.',
-        `Cuando la consulta excede al agente, la deriva a una persona. ${COMPLETAR}`,
       ],
       arquitectura: {
         diagrama: 'agente-whatsapp',
@@ -666,7 +657,7 @@ export const content: Contenido = {
           respuestaDetalle2: 'por WhatsApp',
         },
       },
-      // En desarrollo: sin cifras, así que no hay `resultados` y la página no muestra la fila de tarjetas.
+      // En construcción: sin cifras, así que no hay `resultados` y la página no muestra la fila de tarjetas.
       // El segundo aprendizaje queda pendiente para que la lista tenga los 2 ítems que pide la plantilla completa.
       aprendizajes: [
         'Habilitar la API de WhatsApp Business no depende solo del código: Meta revisa y aprueba cada alta, y en un intento de integración real el alta fue rechazada aunque se cumplían los requisitos. Hay que contemplar ese paso desde el principio.',
@@ -686,8 +677,7 @@ export const content: Contenido = {
       metadatos: {
         rol: 'Proyecto propio · diseño, backend, web y mobile',
         stack: ['TypeScript', `NestJS ${COMPLETAR}`, 'React', 'React Native (Expo)'],
-        duracion: COMPLETAR,
-        estado: 'En desarrollo',
+        estado: ESTADO_EN_CONSTRUCCION,
       },
       problema:
         'En una peluquería los turnos se anotan en papel o por WhatsApp, las comisiones de cada peluquero se calculan a mano al final del mes y el cliente muchas veces no sabe qué corte le quedaría bien hasta que está sentado en el sillón.',
@@ -718,7 +708,7 @@ export const content: Contenido = {
           localDetalle2: 'comisiones desde la web',
         },
       },
-      // En desarrollo: sin cifras, así que no hay `resultados` y la página no muestra la fila de tarjetas.
+      // En construcción: sin cifras, así que no hay `resultados` y la página no muestra la fila de tarjetas.
       aprendizajes: [COMPLETAR, COMPLETAR],
     }),
   ],
