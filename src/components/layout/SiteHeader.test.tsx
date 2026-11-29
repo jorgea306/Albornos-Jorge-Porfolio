@@ -1,6 +1,6 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { content } from '../../content';
 import { mostrarConTema } from '../../test/render';
 import SiteHeader from './SiteHeader';
@@ -20,6 +20,8 @@ beforeEach(() => {
     onchange: null,
   }));
 });
+
+afterEach(() => vi.unstubAllGlobals());
 
 // jsdom no evalúa media queries: los enlaces de escritorio quedan con display none por defecto, por eso `hidden: true`.
 const enlace = (nombre: string) => screen.getByRole('link', { name: nombre, hidden: true });
@@ -68,6 +70,96 @@ describe('SiteHeader en el Inicio', () => {
     );
     await usuario.click(within(menu).getByRole('menuitem', { name: navegacion.enlaces[1].texto }));
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
+  });
+});
+
+describe('SiteHeader: sección actual del Inicio', () => {
+  // jsdom no trae IntersectionObserver ni dibuja las secciones: se reemplaza por uno que la prueba dispara a mano.
+  function simularObservador() {
+    let aviso: IntersectionObserverCallback = () => {};
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: IntersectionObserverCallback) {
+          aviso = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    return (id: string, visible = true) =>
+      act(() =>
+        aviso(
+          [{ target: { id }, isIntersecting: visible } as unknown as IntersectionObserverEntry],
+          {} as IntersectionObserver,
+        ),
+      );
+  }
+
+  const marcados = () =>
+    screen.queryAllByRole('link', { hidden: true }).filter((a) => a.getAttribute('aria-current') === 'true');
+
+  it('no resalta ningún enlace mientras se lee el Hero', () => {
+    simularObservador();
+    mostrarConTema(<SiteHeader />, '/');
+    expect(marcados()).toHaveLength(0);
+  });
+
+  it('marca con aria-current solo el enlace de la sección que se está leyendo', () => {
+    const ver = simularObservador();
+    mostrarConTema(<SiteHeader />, '/');
+
+    ver('casos');
+    expect(marcados()).toEqual([enlace('Casos')]);
+
+    ver('casos', false);
+    ver('proceso');
+    expect(marcados()).toEqual([enlace('Proceso')]);
+  });
+
+  it('en Contacto, que no figura en la lista de enlaces, no queda ninguno resaltado', () => {
+    const ver = simularObservador();
+    mostrarConTema(<SiteHeader />, '/');
+    ver('sobre-mi');
+    ver('sobre-mi', false);
+    ver(content.inicio.contacto.id);
+    expect(marcados()).toHaveLength(0);
+  });
+
+  it('al volver al Inicio desde un detalle empieza a observar las secciones', async () => {
+    const observadas: string[] = [];
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe(elemento: Element) {
+          observadas.push(elemento.id);
+        }
+        disconnect() {}
+      },
+    );
+    // La barra sola no dibuja las secciones: se agrega una a mano para ver si el hook la busca.
+    const seccion = document.body.appendChild(document.createElement('section'));
+    seccion.id = 'casos';
+    const usuario = userEvent.setup();
+    mostrarConTema(<SiteHeader />, `/casos/${content.casos[0].slug}`);
+    expect(observadas).toEqual([]);
+
+    await usuario.click(screen.getByRole('link', { name: navegacion.irAlInicio }));
+    expect(observadas).toEqual(['casos']);
+    seccion.remove();
+  });
+
+  it('el menú móvil marca la misma sección actual', async () => {
+    const ver = simularObservador();
+    const usuario = userEvent.setup();
+    mostrarConTema(<SiteHeader />, '/');
+    ver('servicios');
+    await usuario.click(screen.getByRole('button', { name: navegacion.abrirMenu }));
+    const menu = await screen.findByRole('menu');
+    const actuales = within(menu)
+      .getAllByRole('menuitem')
+      .filter((item) => item.getAttribute('aria-current') === 'true');
+    expect(actuales.map((item) => item.textContent)).toEqual(['Servicios']);
   });
 });
 
