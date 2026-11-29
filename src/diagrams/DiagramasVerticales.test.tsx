@@ -4,13 +4,12 @@ import { getCaseBySlug } from '../content';
 import { mostrarConTema } from '../test/render';
 import { diagramas } from './index';
 
-// Los seis diagramas verticales comparten el contrato: figura con data-diagrama, SVG con role="img", title y desc,
+// Los diagramas verticales comparten el contrato: figura con data-diagrama, SVG con role="img", title y desc,
 // y los pasos en el orden del texto "03 · Cómo funciona".
 const CASOS = [
   { slug: 'dallas-note', pasos: ['Web', 'API', 'Base de datos', 'Avisos'] },
   { slug: 'plataforma-agentes-ia', pasos: ['Usuario de una empresa', 'Backend NestJS', 'Motor de IA', 'Herramientas', 'Auditoría'] },
   { slug: 'carga-visitas-contactos', pasos: ['Usuario', 'API NestJS', 'Aislamiento', 'PostgreSQL'] },
-  { slug: 'agente-whatsapp-ferreteria', pasos: ['Cliente', 'Agente', 'Herramientas', 'Respuesta'] },
   { slug: 'peluqueria-agente-ia', pasos: ['Cliente', 'Backend', 'Agente de IA', 'Local'] },
 ];
 

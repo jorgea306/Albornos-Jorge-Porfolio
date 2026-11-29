@@ -1,6 +1,5 @@
 import type { ComponentType } from 'react';
 import type { DiagramId } from '../content.types';
-import AgenteWhatsApp from './AgenteWhatsApp';
 import AgentesMultiempresa from './AgentesMultiempresa';
 import CargaMasiva from './CargaMasiva';
 import CargaVisitas from './CargaVisitas';
@@ -14,6 +13,5 @@ export const diagramas: Record<DiagramId, ComponentType<PropsDiagrama>> = {
   'agentes-multiempresa': AgentesMultiempresa,
   'dallas-note': DallasNote,
   'carga-visitas': CargaVisitas,
-  'agente-whatsapp': AgenteWhatsApp,
   'peluqueria-agente': PeluqueriaAgente,
 };

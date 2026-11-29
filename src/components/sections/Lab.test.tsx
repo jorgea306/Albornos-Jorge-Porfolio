@@ -12,10 +12,6 @@ describe('Lab', () => {
   it('muestra la etiqueta y un enlace a cada caso en desarrollo', () => {
     mostrarConTema(<Lab casos={enDesarrollo} />);
     expect(screen.getByText(laboratorio.etiqueta)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Agente de WhatsApp para ferretería' })).toHaveAttribute(
-      'href',
-      '/casos/agente-whatsapp-ferreteria',
-    );
     expect(screen.getByRole('link', { name: 'Agente de IA para peluquería' })).toHaveAttribute(
       'href',
       '/casos/peluqueria-agente-ia',
@@ -24,7 +20,7 @@ describe('Lab', () => {
       'href',
       '/casos/carga-visitas-contactos',
     );
-    expect(screen.getAllByRole('link')).toHaveLength(3);
+    expect(screen.getAllByRole('link')).toHaveLength(2);
   });
 
   it('no usa tarjetas ni imágenes', () => {

@@ -25,7 +25,7 @@ describe('NextCase', () => {
 
   it('los casos en desarrollo con detalle completo también enlazan al siguiente', () => {
     mostrarSiguiente('carga-visitas-contactos');
-    expect(screen.getByRole('link')).toHaveAttribute('href', '/casos/agente-whatsapp-ferreteria');
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/casos/peluqueria-agente-ia');
   });
 
   it('un caso corto o desconocido no muestra la tarjeta', () => {

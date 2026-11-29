@@ -383,7 +383,7 @@ export const content: Contenido = {
   },
   // El orden de este arreglo es el orden de las tarjetas del Inicio y de "Siguiente caso":
   // Caso A (destacado), Dallas Note, Plataforma de agentes; después los "en desarrollo" (Laboratorio):
-  // primero la carga de visitas y contactos y al final el agente de WhatsApp y la peluquería (los tres con detalle completo).
+  // primero la carga de visitas y contactos y al final la peluquería (los dos con detalle completo).
   casos: [
     casoBase({
       slug: 'carga-masiva-productos',
@@ -440,15 +440,15 @@ export const content: Contenido = {
         { valor: '43,5 h', etiqueta: 'estimado a mano (652 productos × 4 min)', tipo: 'estimado' },
         { valor: '2', etiqueta: 'columnas de entrada', tipo: 'medido' },
       ],
-      // Imagen principal del detalle (1200×480). Jorge la exporta a public/casos/carga-masiva-productos/principal.webp y pasa `pendiente` a false.
+      // Imagen principal del detalle (1200×480), en public/casos/carga-masiva-productos/principal.webp.
       medios: [
         {
           tipo: 'imagen',
           archivo: 'principal.webp',
-          alt: 'Planilla de dos columnas y tienda online con los 652 productos cargados',
+          alt: 'Ilustración: una planilla de dos columnas pasa por el script y se convierte en 652 productos cargados en 6,5 minutos',
           ancho: 1200,
           alto: 480,
-          pendiente: true,
+          pendiente: false,
         },
       ],
       aprendizajes: [
@@ -471,7 +471,7 @@ export const content: Contenido = {
       metadatos: {
         rol: 'Proyecto propio · diseño, backend, frontend y deploy',
         stack: ['NestJS', 'Prisma', 'PostgreSQL', 'React', 'Vite', 'TypeScript'],
-        estado: COMPLETAR,
+        estado: 'Terminado y desplegado',
       },
       problema:
         'Las listas de tareas comunes muestran todo al mismo nivel: lo urgente se mezcla con lo importante y las fechas se pasan sin aviso. Necesitaba una herramienta para organizar la semana, ver de un vistazo qué hacer primero y recibir alertas antes de que algo se venciera.',
@@ -507,9 +507,9 @@ export const content: Contenido = {
         { valor: 'USD 0', etiqueta: 'de infraestructura, en planes gratuitos sin tarjeta', tipo: 'medido' },
       ],
       aprendizajes: [
-        `Se puede desplegar un stack completo sin costo y sin cargar tarjeta combinando Render, Neon y Cloudflare Pages; la contracara es el arranque en frío de la API en el plan gratuito. ${COMPLETAR}`,
+        'Se puede desplegar un stack completo sin costo y sin cargar tarjeta combinando Render, Neon y Cloudflare Pages.',
         'Un monorepo con tipos compartidos evita que el frontend y el backend se desincronicen.',
-        COMPLETAR,
+        'Guardar la información en memoria evita que se note el arranque en frío de la API en el plan gratuito: el usuario no percibe la demora.',
       ],
     }),
     casoBase({
@@ -526,8 +526,19 @@ export const content: Contenido = {
         'Capa de lógica de negocio y orquestación sobre un motor de IA externo, para que varias empresas usen agentes con sus datos separados y sus acciones auditadas.',
       metadatos: {
         rol: 'Desarrollador backend y agentes de IA',
-        stack: ['NestJS', 'TypeScript', 'Express/Node (servicios previos)', COMPLETAR],
-        estado: COMPLETAR,
+        stack: [
+          'NestJS',
+          'TypeScript',
+          'Express/Node (servicios previos)',
+          'MySQL',
+          'PostgreSQL',
+          'MongoDB',
+          'Mongoose',
+          'TypeORM',
+          'Claude',
+          'Gemini',
+        ],
+        estado: 'En pausa',
       },
       problema:
         'Un motor de IA por sí solo responde preguntas, pero no sabe a qué empresa pertenece cada usuario, qué datos puede ver ni qué acciones tiene permitido ejecutar. Para ofrecer agentes a varias empresas hacía falta una capa intermedia que separara los datos de cada una y dejara registro de todo lo que hace el agente.',
@@ -539,7 +550,7 @@ export const content: Contenido = {
         'El servicio central de agentes actúa como orquestador: configura cada agente (instrucciones, herramientas y modelo de respaldo) y ejecuta las llamadas a herramientas, pero no invoca modelos directamente.',
         'Un clasificador y un resumen automático de casos con métricas de calidad.',
         'Integraciones de negocio (clientes, contactos, calendario y tareas) expuestas como herramientas del agente.',
-        `Autenticación con JWT / OAuth2. ${COMPLETAR}`,
+        'Autenticación con JWT / OAuth2.',
       ],
       arquitectura: {
         diagrama: 'agentes-multiempresa',
@@ -564,7 +575,10 @@ export const content: Contenido = {
         },
       },
       // Sin cifras publicables: no hay `resultados` y la página no muestra la fila de tarjetas.
-      aprendizajes: [COMPLETAR, COMPLETAR],
+      aprendizajes: [
+        'Un agente no se puede dejar a su criterio con los datos de cada empresa. Lo más seguro fue que cada consulta llegue con su empresa identificada y que el backend revise los permisos antes de que el agente vea nada.',
+        'Al agente le di solo las herramientas que yo definí en el backend, y cada cosa que hace queda registrada. Así siempre se puede saber quién pidió qué y qué pasó, y el agente no hace nada fuera de lo permitido.',
+      ],
     }),
     // Caso en construcción con variante completa: va al Laboratorio del Inicio y tiene detalle completo.
     // Los datos que Jorge marcó como "a confirmar" llevan COMPLETAR. Sin cifras, volúmenes del negocio ni nombre interno del proyecto.
@@ -579,7 +593,7 @@ export const content: Contenido = {
       bajada:
         'Sistema para que un equipo de vendedores registre visitas y contactos, con perfiles de vendedor y administrador y los datos aislados por usuario.',
       metadatos: {
-        rol: `${COMPLETAR} · diseño, backend y frontend`,
+        rol: 'Desarrollador y diseñador full stack · proyecto para un cliente',
         stack: ['NestJS', 'Prisma', 'PostgreSQL (Neon)', 'React', 'TypeScript', 'Monorepo con pnpm'],
         estado: ESTADO_EN_CONSTRUCCION,
       },
@@ -615,53 +629,8 @@ export const content: Contenido = {
       },
       // En construcción: sin cifras publicables, así que no hay `resultados` y la página no muestra la fila de tarjetas.
       aprendizajes: [
-        `Centralizar la regla de "quién ve qué" en un único punto y probarla con un vendedor A, uno B y un administrador evita fugas de datos entre usuarios. ${COMPLETAR}`,
-        COMPLETAR,
-      ],
-    }),
-    casoBase({
-      slug: 'agente-whatsapp-ferreteria',
-      titulo: 'Agente de WhatsApp para ferretería',
-      resumen: 'Demostración de un agente que atiende consultas por WhatsApp, probado con una ferretería ficticia.',
-      estado: 'en-desarrollo',
-      variante: 'completa',
-      tituloLargo: 'Un agente que responde por WhatsApp lo que hoy contesta el mostrador',
-      bajada: 'Demostración de un agente que atiende consultas por WhatsApp, probado con una ferretería ficticia.',
-      metadatos: {
-        rol: 'Proyecto propio',
-        // Stack todavía sin publicar: la cabecera del detalle omite la fila "Stack" cuando está vacío.
-        stack: [],
-        estado: ESTADO_EN_CONSTRUCCION,
-      },
-      problema:
-        'En un comercio chico, gran parte de los mensajes de WhatsApp son siempre las mismas preguntas: si hay stock, cuánto sale algo, a qué hora abren. Responderlas a mano interrumpe la atención en el mostrador y, fuera de horario, los clientes se quedan sin respuesta.',
-      solucion: [
-        'Un agente que entiende la consulta y usa herramientas para buscar productos, precios y horarios.',
-        'Probado con una ferretería ficticia, con catálogo y preguntas de ejemplo.',
-      ],
-      arquitectura: {
-        diagrama: 'agente-whatsapp',
-        descripcion:
-          'Flujo de un mensaje: el cliente escribe por WhatsApp, el agente detecta la intención, las herramientas consultan el catálogo y la respuesta vuelve al cliente.',
-        etiquetas: {
-          titulo: 'Diagrama del agente de WhatsApp para ferretería',
-          cliente: 'Cliente',
-          clienteDetalle: 'Escribe por WhatsApp',
-          agente: 'Agente',
-          agenteDetalle1: 'Detecta la intención',
-          agenteDetalle2: '(stock, precio, horario)',
-          herramientas: 'Herramientas',
-          herramientasDetalle: 'Consultan el catálogo',
-          respuesta: 'Respuesta',
-          respuestaDetalle1: 'Vuelve al cliente',
-          respuestaDetalle2: 'por WhatsApp',
-        },
-      },
-      // En construcción: sin cifras, así que no hay `resultados` y la página no muestra la fila de tarjetas.
-      // El segundo aprendizaje queda pendiente para que la lista tenga los 2 ítems que pide la plantilla completa.
-      aprendizajes: [
-        'Habilitar la API de WhatsApp Business no depende solo del código: Meta revisa y aprueba cada alta, y en un intento de integración real el alta fue rechazada aunque se cumplían los requisitos. Hay que contemplar ese paso desde el principio.',
-        COMPLETAR,
+        'Decidí que la regla de "quién ve qué" viva en un solo lugar, el aislamiento por usuario, y no repartida en cada consulta. Así hay un único punto para revisar y probar cuando termine el sistema.',
+        'Cada alta lleva un identificador generado por el cliente, así que repetir un envío no duplica datos. Lo pensé para poder cargar sin conexión más adelante.',
       ],
     }),
     casoBase({
@@ -676,7 +645,7 @@ export const content: Contenido = {
         'Sistema para peluquerías con gestión de turnos, cobros y comisiones, y un agente de IA que atiende consultas y propone cortes a partir de una foto.',
       metadatos: {
         rol: 'Proyecto propio · diseño, backend, web y mobile',
-        stack: ['TypeScript', `NestJS ${COMPLETAR}`, 'React', 'React Native (Expo)'],
+        stack: ['TypeScript', 'NestJS', 'React', 'React Native (Expo)'],
         estado: ESTADO_EN_CONSTRUCCION,
       },
       problema:
@@ -709,7 +678,10 @@ export const content: Contenido = {
         },
       },
       // En construcción: sin cifras, así que no hay `resultados` y la página no muestra la fila de tarjetas.
-      aprendizajes: [COMPLETAR, COMPLETAR],
+      aprendizajes: [
+        'Hice la web y la app mobile sobre un mismo backend, así que los turnos, los cobros y las comisiones se calculan en un solo lugar y las dos apps muestran siempre lo mismo.',
+        'Usar TypeScript del backend al celular me permite compartir los tipos entre las tres partes. Si cambia un dato, el error aparece al compilar y no cuando lo usa un cliente.',
+      ],
     }),
   ],
 };

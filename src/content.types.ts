@@ -5,7 +5,6 @@ export type DiagramId =
   | 'agentes-multiempresa'
   | 'dallas-note'
   | 'carga-visitas'
-  | 'agente-whatsapp'
   | 'peluqueria-agente';
 
 // Una tarjeta de resultado: un número y lo que significa. Sin "antes/después": el valor estimado es su propia tarjeta.
