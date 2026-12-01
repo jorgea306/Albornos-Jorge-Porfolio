@@ -8,7 +8,8 @@
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc",
     "test": "vitest run",
-    "verify": "npm run build && node scripts/verificar-build.mjs"
+    "verify": "npm run build && node scripts/verificar-build.mjs",
+    "pendientes": "node scripts/listar-pendientes.mjs"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -20,6 +21,7 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@mui/material": "^7.3.11",
     "@react-router/node": "^7.18.5",
+    "@vercel/analytics": "^2.0.1",
     "isbot": "^5.2.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

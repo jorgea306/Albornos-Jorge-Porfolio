@@ -10,7 +10,7 @@ Términos técnicos que aparecen en los artefactos del portfolio, explicados con
 | Prerender | En el build se ejecuta React una vez por ruta y se guarda el HTML resultante. Así, `/casos/carga-masiva-productos` llega con su texto y su Open Graph sin esperar al JavaScript. |
 | Ruta | Dirección dentro del sitio que muestra una página concreta. Ejemplo: `/` muestra el Inicio y `/casos/dallas-note` muestra la página de Dallas Note. |
 | Rewrite | Regla de `vercel.json` que sirve otro archivo sin cambiar la dirección. Si alguien abre una ruta sin HTML propio, Vercel devuelve la SPA y el router decide qué mostrar. |
-| Vercel Analytics | Servicio de Vercel que cuenta las visitas por ruta sin usar cookies. Lo agrega el componente `<Analytics />` de `@vercel/analytics`; el plan gratis incluye 50.000 eventos por mes. |
+| Vercel Analytics | Servicio de Vercel que cuenta las visitas por ruta sin usar cookies. Lo agrega el componente `<Analytics />` de `@vercel/analytics/react` en `src/root.tsx`; además hay que activarlo en el panel del proyecto. El plan gratis incluye 50.000 eventos por mes. |
 | Open Graph | Etiquetas en el `<head>` que definen el título, la descripción y la imagen que aparecen al compartir un link del portfolio en LinkedIn o WhatsApp. |
 | Lighthouse | Herramienta de Chrome que puntúa una página de 0 a 100 en rendimiento, accesibilidad y SEO. La meta es >= 90 en mobile. |
 | SEO (Search Engine Optimization, optimización para buscadores) | Ajustes para que Google entienda y muestre bien el sitio: título, descripción y estructura de títulos. |
@@ -27,7 +27,9 @@ Términos técnicos que aparecen en los artefactos del portfolio, explicados con
 | Barra fija (sticky) | Encabezado que se queda pegado arriba al hacer scroll. En el portfolio es `SiteHeader`; por eso `scroll-padding-top` compensa su altura al saltar a `#casos`. |
 | Ancla | Parte de la dirección que empieza con `#` y lleva a una sección de la página. Ejemplo: `/#contacto` abre el Inicio en el bloque de Contacto. |
 | `prefers-reduced-motion` | Preferencia del sistema operativo para pedir menos animaciones. Si está activa, la consola del Hero muestra todas sus líneas de entrada, sin aparecer de a una. |
-| IntersectionObserver | API del navegador que avisa cuándo un elemento entra en pantalla. El índice "En este caso" la usa para resaltar el artículo que se está leyendo. |
+| IntersectionObserver | API del navegador que avisa cuándo un elemento entra en pantalla. El índice "En este caso" y la barra del Inicio la usan para resaltar lo que se está leyendo. |
+| `aria-current` | Atributo HTML que le indica al lector de pantalla cuál es el elemento actual de un grupo. `SiteHeader.tsx` lo pone en el enlace de la sección que se está leyendo. |
+| EPIPE (broken pipe, tubería rota) | Error al escribir en una salida que el otro programa ya cerró. En Git Bash puede aparecer al encadenar `npm run verify` con `rg`; redirigir la salida a un archivo lo evita. |
 | Module augmentation (ampliación de tipos) | Técnica de TypeScript para sumar claves a los tipos de una librería, como una clave de paleta propia en MUI. El diseño la evita reusando claves existentes. |
 | `figure` y `figcaption` | Etiquetas HTML para un bloque con su leyenda. `IllustrativeExample` las usa para que el lector de pantalla anuncie la consola del Hero junto con el rótulo "Ejemplo ilustrativo". |
 | Pendiente visible | Un `[COMPLETAR]` que se ve en pantalla, en un atributo como `href` o en el `<head>`. `scripts/verificar-build.mjs` lo detecta y hace fallar `npm run verify`; con `--pendientes=aviso` solo avisa. |

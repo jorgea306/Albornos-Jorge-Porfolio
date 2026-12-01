@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ALTURA_BARRA } from '../../theme';
 
-// Devuelve el id de la sección que se está leyendo. Sirve al índice lateral del detalle y, en el slice 9, a la barra.
+// Devuelve el id de la sección que se está leyendo. Sirve al índice lateral del detalle y a la barra del Inicio.
 // Parte siempre del primer id: así el HTML del prerender y el primer render del cliente son iguales (sin desajuste de hidratación)
 // y el valor solo cambia después, dentro del efecto, cuando el navegador ya puede observar el scroll.
 export function useSeccionActiva(ids: string[]): string {

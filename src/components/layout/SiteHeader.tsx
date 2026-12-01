@@ -5,11 +5,19 @@ import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import { Link as RouterLink, useLocation } from 'react-router';
 import { content, getCaseBySlug } from '../../content';
+import type { Ancla } from '../../content.types';
 import { ALTURA_BARRA } from '../../theme';
+import { useSeccionActiva } from '../case/useSeccionActiva';
 import ThemeToggle from '../ThemeToggle';
 import NavMenu from './NavMenu';
 
-const { navegacion, sitio } = content;
+const { inicio, navegacion, sitio } = content;
+
+// Bloques del Inicio en el orden de la página. El Hero y Contacto no tienen enlace propio en la lista:
+// se observan para que, al leerlos, la barra no deje resaltada una sección vecina.
+const HERO: Ancla = 'inicio';
+const SECCIONES_DEL_INICIO: string[] = [HERO, ...navegacion.enlaces.map((e) => e.ancla), inicio.contacto.id];
+const SIN_SECCIONES: string[] = [];
 
 type Variante = 'inicio' | 'detalle' | 'minima';
 
@@ -24,7 +32,11 @@ function varianteDe(ruta: string): Variante {
 }
 
 export default function SiteHeader() {
-  const variante = varianteDe(useLocation().pathname);
+  const { pathname } = useLocation();
+  const variante = varianteDe(pathname);
+  // La barra sigue montada al cambiar de ruta. Vaciar la lista fuera de "/" hace que, al volver,
+  // el hook observe las secciones recién dibujadas en lugar de quedarse con las anteriores.
+  const actual = useSeccionActiva(pathname === '/' ? SECCIONES_DEL_INICIO : SIN_SECCIONES);
 
   return (
     <Box
@@ -74,11 +86,30 @@ export default function SiteHeader() {
             aria-label={navegacion.etiquetaSecciones}
             sx={{ display: { xs: 'none', md: 'flex' }, gap: 0.5 }}
           >
-            {navegacion.enlaces.map((enlace) => (
-              <Button key={enlace.ancla} component={RouterLink} to={{ pathname: '/', hash: enlace.ancla }}>
-                {enlace.texto}
-              </Button>
-            ))}
+            {navegacion.enlaces.map((enlace) => {
+              const esActual = enlace.ancla === actual;
+              return (
+                <Button
+                  key={enlace.ancla}
+                  component={RouterLink}
+                  to={{ pathname: '/', hash: enlace.ancla }}
+                  aria-current={esActual ? 'true' : undefined}
+                  // Mismo resaltado que el índice del detalle: salvia como relleno, nunca como color del texto.
+                  sx={
+                    esActual
+                      ? {
+                          bgcolor: 'primary.main',
+                          color: 'primary.contrastText',
+                          fontWeight: 700,
+                          '&:hover': { bgcolor: 'primary.main' },
+                        }
+                      : undefined
+                  }
+                >
+                  {enlace.texto}
+                </Button>
+              );
+            })}
           </Box>
         )}
 
@@ -88,7 +119,7 @@ export default function SiteHeader() {
           </Button>
         )}
 
-        {variante === 'inicio' && <NavMenu />}
+        {variante === 'inicio' && <NavMenu actual={actual} />}
         <ThemeToggle />
         {variante === 'inicio' && (
           <Button component={RouterLink} to={{ pathname: '/', hash: 'contacto' }} variant="contained">
