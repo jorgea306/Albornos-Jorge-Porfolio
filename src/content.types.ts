@@ -4,9 +4,7 @@ export type DiagramId =
   | 'carga-masiva'
   | 'agentes-multiempresa'
   | 'dallas-note'
-  | 'api-usuarios'
   | 'carga-visitas'
-  | 'agente-whatsapp'
   | 'peluqueria-agente';
 
 // Una tarjeta de resultado: un número y lo que significa. Sin "antes/después": el valor estimado es su propia tarjeta.
@@ -20,8 +18,8 @@ export interface Metrica {
 // Fila de datos bajo el título del detalle. Un dato desconocido lleva COMPLETAR.
 export interface MetadatosCaso {
   rol: string;
+  // Vacío = todavía no se publica: la cabecera omite la fila "Stack".
   stack: string[];
-  duracion: string;
   estado: string;
 }
 
@@ -200,12 +198,63 @@ export interface Descarga {
   pendiente: boolean;
 }
 
+// Un estudio o curso de la Formación de Sobre mí. El período es opcional porque un curso puede no tener fechas confirmadas.
+export interface EstudioFormacion {
+  titulo: string;
+  institucion: string;
+  periodo?: string;
+}
+
+export interface TextosFormacion {
+  titulo: string;
+  items: EstudioFormacion[];
+}
+
+// Un cargo dentro de una empresa, con su período y lo que se logró en lenguaje de beneficio.
+export interface CargoTrayectoria {
+  titulo: string;
+  periodo: string;
+  logros: string[];
+}
+
+// Un tipo de proyecto de un cliente confidencial: se describe el rubro, nunca el nombre.
+export interface ProyectoTrayectoria {
+  rubro: string;
+  rol: string;
+  tecnologia: string;
+}
+
+// Una empresa de la línea de tiempo. Los cargos van del más reciente al más antiguo, igual que las empresas.
+export interface EmpresaTrayectoria {
+  nombre: string;
+  rubro: string;
+  periodo: string;
+  cargos: CargoTrayectoria[];
+  // Solo las empresas que trabajan para clientes (Extrados). Cada ítem describe el rubro y no nombra al cliente.
+  proyectos?: ProyectoTrayectoria[];
+  stack: string[];
+}
+
+export interface TextosTrayectoria {
+  id: string;
+  encabezado: Encabezado;
+  empresas: EmpresaTrayectoria[];
+  rotulos: {
+    // Título de la lista de proyectos de una empresa y nombre accesible de cada fila de tecnologías.
+    proyectos: string;
+    stack: string;
+    // Aviso al pie de la sección: los clientes no se nombran ni se muestran capturas.
+    confidencial: string;
+  };
+}
+
 export interface TextosSobreMi {
   id: string;
   encabezado: { etiqueta: string; titulo: string };
-  // Título técnico: queda como COMPLETAR hasta que Jorge lo confirme.
+  // Título técnico que acompaña al nombre.
   subtitulo: string;
   parrafos: string[];
+  formacion: TextosFormacion;
   // Foto de perfil: `archivo` es el nombre dentro de public/. Con `pendiente` en true se muestra el avatar con iniciales.
   foto: Medio;
   cv: Descarga;
@@ -230,6 +279,7 @@ export interface Inicio {
   servicios: TextosServicios;
   casos: TextosCasos;
   proceso: TextosProceso;
+  trayectoria: TextosTrayectoria;
   sobreMi: TextosSobreMi;
   stack: TextosStack;
   contacto: TextosContacto;
@@ -250,7 +300,7 @@ export interface SeccionDetalle {
 // Textos fijos de la plantilla de detalle de caso. El número de cada artículo sale de su posición.
 export interface TextosDetalle {
   // Etiquetas de la fila de metadatos.
-  metadatos: { rol: string; stack: string; duracion: string; estado: string };
+  metadatos: { rol: string; stack: string; estado: string };
   // Nombre accesible de la fila de tarjetas de resultado.
   resultados: string;
   // Rótulo que acompaña a la métrica de tipo `estimado`.
@@ -276,7 +326,7 @@ export interface TextosNoEncontrado {
 }
 
 // Anclas fijas del Inicio. La barra y el pie enlazan a ellas con un enlace del tipo "/#casos" desde cualquier ruta.
-export type Ancla = 'inicio' | 'servicios' | 'casos' | 'proceso' | 'sobre-mi' | 'contacto';
+export type Ancla = 'inicio' | 'servicios' | 'casos' | 'proceso' | 'trayectoria' | 'sobre-mi' | 'contacto';
 
 export interface EnlaceAncla {
   texto: string;

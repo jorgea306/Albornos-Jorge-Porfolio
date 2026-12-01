@@ -8,7 +8,7 @@ import { content } from '../../content';
 
 const { navegacion } = content;
 
-// Menú de los 4 enlaces bajo 900 px. El Menu de MUI ya cierra con Escape, cierra al elegir un item
+// Menú de los 5 enlaces bajo 900 px. El Menu de MUI ya cierra con Escape, cierra al elegir un item
 // y devuelve el foco al botón que lo abrió.
 export default function NavMenu() {
   const [ancla, setAncla] = useState<HTMLElement | null>(null);

@@ -33,14 +33,12 @@ describe('content.ts', () => {
     }
   });
 
-  it('ordena los casos: A, Dallas Note, Plataforma, API, Carga de visitas, WhatsApp y peluquería', () => {
+  it('ordena los casos: A, Dallas Note, Plataforma, Carga de visitas y peluquería', () => {
     expect(content.casos.map((c) => c.slug)).toEqual([
       'carga-masiva-productos',
       'dallas-note',
       'plataforma-agentes-ia',
-      'api-usuarios-nestjs',
       'carga-visitas-contactos',
-      'agente-whatsapp-ferreteria',
       'peluqueria-agente-ia',
     ]);
   });
@@ -69,17 +67,31 @@ describe('content.ts', () => {
     expect(casoA.solucion.length).toBeGreaterThan(0);
   });
 
-  it('el Caso A tiene Rol y Estado escritos y la Duración pendiente; el Estado de los casos en desarrollo está escrito', () => {
+  it('el Caso A tiene Rol y Estado escritos; el Estado de los casos en desarrollo es "En construcción"', () => {
     const { metadatos } = getCaseBySlug('carga-masiva-productos')!;
-    expect([metadatos.rol, metadatos.duracion, metadatos.estado]).toEqual(['Desarrollo completo', COMPLETAR, 'En uso']);
+    expect([metadatos.rol, metadatos.estado]).toEqual(['Desarrollo completo', 'En uso']);
     for (const caso of content.casos.filter((c) => c.estado === 'en-desarrollo')) {
-      expect(caso.metadatos.estado, caso.slug).toBe('En desarrollo');
+      expect(caso.metadatos.estado, caso.slug).toBe('En construcción');
     }
   });
 
-  it('las 3 tarjetas del Inicio tienen espacio de imagen y chips; los casos en desarrollo no', () => {
+  it('el Laboratorio rotula sus casos como "EN CONSTRUCCIÓN" y ningún rótulo del sitio dice "En desarrollo"', () => {
+    expect(content.inicio.casos.laboratorio.etiqueta).toBe('EN CONSTRUCCIÓN');
+    // Se busca el rótulo exacto: "Técnico Superior en Desarrollo de Software" es un título y no se toca.
+    expect(JSON.stringify(content)).not.toMatch(/"EN DESARROLLO"|"En desarrollo"/);
+  });
+
+  it('ningún caso lleva duración: los metadatos son solo Rol, Stack y Estado', () => {
+    for (const caso of content.casos) {
+      expect(Object.keys(caso.metadatos).sort(), caso.slug).toEqual(['estado', 'rol', 'stack']);
+    }
+    expect(Object.keys(content.detalle.metadatos).sort()).toEqual(['estado', 'rol', 'stack']);
+    expect(JSON.stringify(content)).not.toMatch(/duraci[oó]n/i);
+  });
+
+  it('las 2 tarjetas del Inicio tienen espacio de imagen y chips; los casos en desarrollo no', () => {
     const tarjetas = content.casos.filter((c) => c.estado === 'publicado' && !c.destacado);
-    expect(tarjetas).toHaveLength(3);
+    expect(tarjetas).toHaveLength(2);
     for (const caso of tarjetas) {
       expect(caso.imagenTarjeta, caso.slug).toBeDefined();
       expect(caso.chips?.length, caso.slug).toBeGreaterThan(0);
@@ -108,22 +120,139 @@ describe('content.ts', () => {
     }
   });
 
-  it('los datos sin confirmar siguen marcados con COMPLETAR (4+ años, título técnico, LinkedIn)', () => {
-    const { destacados, sobreMi } = content.inicio;
-    expect(destacados.items.find((d) => d.valor.startsWith('4+ años'))?.valor).toContain(COMPLETAR);
-    expect(sobreMi.subtitulo).toContain(COMPLETAR);
-    expect(sobreMi.parrafos[0]).toContain(COMPLETAR);
-    expect(content.redes.linkedin.url).toBe(COMPLETAR);
+  it('los datos confirmados de Jorge ya no llevan COMPLETAR (4+ años, título técnico, bio, LinkedIn)', () => {
+    const { destacados, sobreMi, trayectoria } = content.inicio;
+    expect(destacados.items.find((d) => d.valor.startsWith('4+ años'))?.valor).toBe('4+ años');
+    expect(sobreMi.subtitulo).toBe('Técnico Superior en Desarrollo de Software');
+    expect(sobreMi.parrafos.join(' ')).not.toContain(COMPLETAR);
+    expect(content.redes.linkedin.url).toBe('https://linkedin.com/in/jorge-albornos');
+    expect(JSON.stringify(destacados)).not.toContain(COMPLETAR);
+    expect(JSON.stringify(trayectoria)).not.toContain(COMPLETAR);
   });
 
-  it('la bio tiene dos párrafos, nombra a Extrados y Global, y marca como pendiente lo que hace hoy', () => {
+  it('los pendientes que quedan siguen marcados (foto, CV, URL del sitio) y los casos ya no tienen COMPLETAR', () => {
+    const { foto, cv } = content.inicio.sobreMi;
+    expect([foto.pendiente, cv.pendiente]).toEqual([true, true]);
+    expect(content.sitio.url).toBe(COMPLETAR);
+    expect(JSON.stringify(content.casos)).not.toContain(COMPLETAR);
+  });
+
+  it('la bio tiene dos párrafos, nombra a Extrados y Global y dice que hoy trabaja como freelance', () => {
     const { parrafos } = content.inicio.sobreMi;
     expect(parrafos).toHaveLength(2);
     expect(parrafos.join(' ')).toContain('Extrados');
     expect(parrafos.join(' ')).toContain('Global');
-    expect(parrafos[1]).toContain(COMPLETAR);
+    expect(parrafos[1]).toContain('freelance');
+    expect(parrafos[0]).toContain('febrero de 2022');
   });
 
+  it('la barra enlaza las secciones en el orden de la página, con Trayectoria justo antes de Sobre mí', () => {
+    expect(content.navegacion.enlaces.map((e) => e.ancla)).toEqual([
+      'servicios',
+      'casos',
+      'proceso',
+      'trayectoria',
+      'sobre-mi',
+    ]);
+    expect(content.navegacion.enlaces.map((e) => e.texto)).toEqual([
+      'Servicios',
+      'Casos',
+      'Proceso',
+      'Trayectoria',
+      'Sobre mí',
+    ]);
+    expect(content.inicio.trayectoria.id).toBe('trayectoria');
+  });
+
+  it('las etiquetas numeradas de las secciones siguen el orden 01 a 05', () => {
+    const { servicios, casos, proceso, trayectoria, sobreMi } = content.inicio;
+    const etiquetas = [servicios, casos, proceso, trayectoria, sobreMi].map((s) => s.encabezado.etiqueta.slice(0, 2));
+    expect(etiquetas).toEqual(['01', '02', '03', '04', '05']);
+  });
+
+  it('el cargo se escribe "Líder de Tecnología React" y no queda ningún "Tech Lead" en los textos del sitio', () => {
+    const texto = JSON.stringify(content);
+    expect(texto).toContain('Líder de Tecnología React');
+    expect(texto).not.toMatch(/Tech Lead/i);
+  });
+});
+
+describe('Trayectoria', () => {
+  const { trayectoria } = content.inicio;
+  const [global, extrados] = trayectoria.empresas;
+
+  it('tiene dos empresas, de la más reciente a la más antigua, con sus cargos', () => {
+    expect(trayectoria.empresas.map((e) => e.nombre)).toEqual(['Global', 'Extrados Software Technology']);
+    expect(global.cargos.map((c) => c.titulo)).toEqual(['Desarrollador Backend y Agentes de IA']);
+    expect(extrados.cargos.map((c) => c.titulo)).toEqual(['Líder de Tecnología React', 'Desarrollador Full Stack']);
+  });
+
+  it('cada empresa y cada cargo trae período, entre 3 y 4 logros y tecnologías', () => {
+    for (const empresa of trayectoria.empresas) {
+      expect(empresa.periodo.trim(), empresa.nombre).not.toBe('');
+      expect(empresa.stack.length, empresa.nombre).toBeGreaterThan(0);
+      for (const cargo of empresa.cargos) {
+        expect(cargo.periodo.trim(), cargo.titulo).not.toBe('');
+        expect(cargo.logros.length, cargo.titulo).toBeGreaterThanOrEqual(3);
+        expect(cargo.logros.length, cargo.titulo).toBeLessThanOrEqual(4);
+      }
+    }
+  });
+
+  it('los períodos cierran las fechas confirmadas: febrero de 2022 a marzo de 2026 en Extrados y marzo a septiembre de 2026 en Global', () => {
+    expect(extrados.periodo).toBe('Febrero de 2022 – marzo de 2026');
+    expect(extrados.cargos.map((c) => c.periodo)).toEqual([
+      'Enero de 2025 – marzo de 2026',
+      'Febrero de 2022 – enero de 2025',
+    ]);
+    expect(global.periodo).toBe('Marzo – septiembre de 2026');
+  });
+
+  it('Extrados trae los 6 tipos de proyecto con rubro, rol y tecnología; Global no trae proyectos', () => {
+    expect(global.proyectos).toBeUndefined();
+    expect(extrados.proyectos).toHaveLength(6);
+    for (const proyecto of extrados.proyectos!) {
+      expect([proyecto.rubro, proyecto.rol, proyecto.tecnologia].every((d) => d.trim() !== ''), proyecto.rubro).toBe(true);
+    }
+    expect(trayectoria.rotulos.proyectos).toContain('clientes confidenciales');
+    expect(trayectoria.rotulos.confidencial).toBe('Clientes confidenciales: sin nombres ni capturas.');
+  });
+
+  it('el stack de cada empresa sale de los datos confirmados de Jorge', () => {
+    expect(extrados.stack).toEqual([
+      'React',
+      'Redux',
+      'Vue 2',
+      'TypeScript',
+      'NestJS',
+      'TypeORM',
+      'MySQL',
+      'MongoDB',
+      'AWS EC2',
+    ]);
+    expect(global.stack).toContain('NestJS');
+    expect(global.stack).toContain('Webhooks');
+  });
+
+  it('la Formación tiene 4 estudios con su institución', () => {
+    const { items } = content.inicio.sobreMi.formacion;
+    expect(items).toHaveLength(4);
+    expect(items.every((e) => e.institucion.trim() !== '')).toBe(true);
+  });
+
+  it('el Stack suma las habilidades de Jorge sin sacar las anteriores y agrega Metodologías', () => {
+    const grupos = Object.fromEntries(content.inicio.stack.grupos.map((g) => [g.titulo, g.tecnologias]));
+    expect(Object.keys(grupos)).toEqual(['Backend', 'IA', 'Frontend', 'Datos', 'Cloud y herramientas', 'Metodologías']);
+    expect(grupos.Backend).toEqual(expect.arrayContaining(['Node.js', 'NestJS', 'TypeORM', 'JWT y OAuth2', 'APIs REST']));
+    expect(grupos.Frontend).toEqual(expect.arrayContaining(['React', 'Material UI', 'React Router', 'Redux Toolkit', 'Vue.js']));
+    expect(grupos.Datos).toEqual(['MySQL', 'MongoDB', 'Firebase']);
+    expect(grupos['Cloud y herramientas']).toEqual(expect.arrayContaining(['AWS EC2', 'Vercel', 'Git']));
+    expect(grupos.Metodologías).toEqual(['Scrum', 'Code reviews', 'Mentoría', 'Principios SOLID']);
+  });
+
+});
+
+describe('content.ts (marcador)', () => {
   it('exporta el marcador COMPLETAR', () => {
     expect(COMPLETAR).toBe('[COMPLETAR]');
   });
@@ -208,9 +337,7 @@ const COMPLETOS = [
   'carga-masiva-productos',
   'dallas-note',
   'plataforma-agentes-ia',
-  'api-usuarios-nestjs',
   'carga-visitas-contactos',
-  'agente-whatsapp-ferreteria',
   'peluqueria-agente-ia',
 ];
 
@@ -218,16 +345,16 @@ describe('casos completos y cortos', () => {
   const completos = content.casos.filter((c) => c.variante === 'completa');
   const cortos = content.casos.filter((c) => c.variante === 'corta');
 
-  it('los 7 casos completos son los esperados', () => {
+  it('los 5 casos completos son los esperados', () => {
     expect(completos.map((c) => c.slug)).toEqual(COMPLETOS);
   });
 
-  it.each(COMPLETOS)('%s tiene arquitectura, al menos 2 aprendizajes y los 4 metadatos', (slug) => {
+  it.each(COMPLETOS)('%s tiene arquitectura, al menos 2 aprendizajes y los 3 metadatos', (slug) => {
     const caso = getCaseBySlug(slug)!;
     expect(caso.arquitectura, slug).toBeDefined();
     expect(caso.aprendizajes.length, slug).toBeGreaterThanOrEqual(2);
-    const { rol, stack, duracion, estado } = caso.metadatos;
-    expect([rol, duracion, estado].every((dato) => dato.trim() !== ''), slug).toBe(true);
+    const { rol, stack, estado } = caso.metadatos;
+    expect([rol, estado].every((dato) => dato.trim() !== ''), slug).toBe(true);
     expect(stack.length, slug).toBeGreaterThan(0);
     expect(caso.solucion.length, slug).toBeGreaterThan(0);
   });
@@ -244,9 +371,8 @@ describe('casos completos y cortos', () => {
     }
   });
 
-  it('Dallas Note trae 3 métricas y la API de usuarios una métrica pendiente', () => {
+  it('Dallas Note trae 3 métricas', () => {
     expect(getCaseBySlug('dallas-note')!.resultados!.map((m) => m.valor)).toEqual(['2', '2', 'USD 0']);
-    expect(getCaseBySlug('api-usuarios-nestjs')!.resultados!.map((m) => m.valor)).toEqual([COMPLETAR]);
   });
 
   it('la Plataforma no trae resultados y no incluye la nota privada de Jorge', () => {
@@ -255,13 +381,14 @@ describe('casos completos y cortos', () => {
     expect(JSON.stringify(plataforma)).not.toMatch(/Nota de Jorge|empleador/i);
   });
 
-  it('las afirmaciones sin confirmar de los casos llevan COMPLETAR', () => {
-    const dallas = getCaseBySlug('dallas-note')!;
-    expect(dallas.aprendizajes[0]).toContain(COMPLETAR);
+  it('la Plataforma está en pausa y su stack y su autenticación están confirmados', () => {
     const plataforma = getCaseBySlug('plataforma-agentes-ia')!;
-    expect(plataforma.solucion.find((d) => d.includes('JWT'))).toContain(COMPLETAR);
-    expect(plataforma.metadatos.duracion).toBe('Marzo – septiembre de 2026');
-    expect(plataforma.metadatos.stack).toContain(COMPLETAR);
+    expect(plataforma.metadatos.estado).toBe('En pausa');
+    expect(plataforma.metadatos.stack).toEqual(
+      expect.arrayContaining(['MySQL', 'PostgreSQL', 'MongoDB', 'Mongoose', 'TypeORM', 'Claude', 'Gemini']),
+    );
+    expect(plataforma.metadatos.stack).not.toContain(COMPLETAR);
+    expect(plataforma.solucion.find((d) => d.includes('JWT'))).not.toContain(COMPLETAR);
   });
 
   it('la Plataforma suma el orquestador, el clasificador y las integraciones sin nombres internos de la empresa', () => {
@@ -272,43 +399,33 @@ describe('casos completos y cortos', () => {
     expect(texto).not.toMatch(/SIC|CRM core/);
   });
 
-  it('Carga de visitas y contactos está en desarrollo con detalle completo, 2 métricas y todo lo a confirmar con COMPLETAR', () => {
+  it('Carga de visitas y contactos está en construcción con detalle completo, sin cifras y con datos confirmados', () => {
     const caso = getCaseBySlug('carga-visitas-contactos')!;
-    expect([caso.estado, caso.variante, caso.metadatos.estado]).toEqual(['en-desarrollo', 'completa', 'En desarrollo']);
+    expect([caso.estado, caso.variante, caso.metadatos.estado]).toEqual(['en-desarrollo', 'completa', 'En construcción']);
     expect(caso.imagenTarjeta).toBeUndefined();
     expect(caso.arquitectura?.diagrama).toBe('carga-visitas');
-    expect(caso.resultados?.map((m) => m.valor)).toEqual(['2', '188']);
-    for (const metrica of caso.resultados!) expect(metrica.etiqueta).toContain(COMPLETAR);
-    for (const aprendizaje of caso.aprendizajes) expect(aprendizaje).toContain(COMPLETAR);
-    expect([caso.metadatos.rol, caso.metadatos.duracion].every((d) => d.includes(COMPLETAR))).toBe(true);
+    expect(caso.resultados).toBeUndefined();
+    expect(caso.aprendizajes).toHaveLength(2);
+    for (const aprendizaje of caso.aprendizajes) expect(aprendizaje).not.toContain(COMPLETAR);
+    expect(caso.metadatos.rol).toBe('Desarrollador y diseñador full stack · proyecto para un cliente');
     expect(caso.solucion).toHaveLength(7);
   });
 
-  it('el agente de WhatsApp y la peluquería están en desarrollo con detalle completo, sin tarjetas de resultado y con lo pendiente en COMPLETAR', () => {
-    for (const slug of ['agente-whatsapp-ferreteria', 'peluqueria-agente-ia']) {
-      const caso = getCaseBySlug(slug)!;
-      expect([caso.estado, caso.variante, caso.metadatos.estado], slug).toEqual(['en-desarrollo', 'completa', 'En desarrollo']);
-      expect(caso.imagenTarjeta, slug).toBeUndefined();
-      expect(caso.resultados, slug).toBeUndefined();
-      expect(caso.metadatos.duracion, slug).toBe(COMPLETAR);
-    }
-    const whatsapp = getCaseBySlug('agente-whatsapp-ferreteria')!;
-    expect(whatsapp.arquitectura?.diagrama).toBe('agente-whatsapp');
-    expect(whatsapp.metadatos.stack).toEqual([COMPLETAR]);
-    expect(whatsapp.solucion).toHaveLength(3);
-    expect(whatsapp.solucion[2]).toContain(COMPLETAR);
-    expect(whatsapp.aprendizajes[0]).toContain('Meta revisa y aprueba cada alta');
-    expect(whatsapp.aprendizajes[1]).toBe(COMPLETAR);
-    expect(JSON.stringify(whatsapp)).toContain('ferretería ficticia');
+  it('la peluquería está en construcción con detalle completo, sin tarjetas de resultado y con lo pendiente en COMPLETAR', () => {
+    const caso = getCaseBySlug('peluqueria-agente-ia')!;
+    expect([caso.estado, caso.variante, caso.metadatos.estado]).toEqual(['en-desarrollo', 'completa', 'En construcción']);
+    expect(caso.imagenTarjeta).toBeUndefined();
+    expect(caso.resultados).toBeUndefined();
   });
 
-  it('la peluquería carga el rol, el stack con NestJS por confirmar y 5 decisiones', () => {
+  it('la peluquería carga el rol, el stack confirmado y 5 decisiones', () => {
     const peluqueria = getCaseBySlug('peluqueria-agente-ia')!;
     expect(peluqueria.arquitectura?.diagrama).toBe('peluqueria-agente');
     expect(peluqueria.metadatos.rol).toBe('Proyecto propio · diseño, backend, web y mobile');
-    expect(peluqueria.metadatos.stack).toEqual(['TypeScript', `NestJS ${COMPLETAR}`, 'React', 'React Native (Expo)']);
+    expect(peluqueria.metadatos.stack).toEqual(['TypeScript', 'NestJS', 'React', 'React Native (Expo)']);
     expect(peluqueria.solucion).toHaveLength(5);
-    expect(peluqueria.aprendizajes).toEqual([COMPLETAR, COMPLETAR]);
+    expect(peluqueria.aprendizajes).toHaveLength(2);
+    for (const aprendizaje of peluqueria.aprendizajes) expect(aprendizaje).not.toContain(COMPLETAR);
   });
 
   // La plantilla corta (CaseDetail y CaseHeader) se conserva para casos futuros; sus tests usan un caso de prueba.
@@ -318,7 +435,7 @@ describe('casos completos y cortos', () => {
 });
 
 describe('getSiguienteCaso', () => {
-  it('recorre el ciclo completo A → Dallas → Plataforma → API → Carga de visitas → WhatsApp → peluquería → A', () => {
+  it('recorre el ciclo completo A → Dallas → Plataforma → Carga de visitas → peluquería → A', () => {
     const recorrido = [COMPLETOS[0]];
     for (let i = 0; i < COMPLETOS.length; i++) recorrido.push(getSiguienteCaso(recorrido.at(-1))!.slug);
     expect(recorrido).toEqual([...COMPLETOS, COMPLETOS[0]]);
@@ -327,13 +444,11 @@ describe('getSiguienteCaso', () => {
   it('sigue el orden de content.casos entre los casos completos', () => {
     expect(getSiguienteCaso('carga-masiva-productos')?.slug).toBe('dallas-note');
     expect(getSiguienteCaso('dallas-note')?.slug).toBe('plataforma-agentes-ia');
-    expect(getSiguienteCaso('plataforma-agentes-ia')?.slug).toBe('api-usuarios-nestjs');
-    expect(getSiguienteCaso('api-usuarios-nestjs')?.slug).toBe('carga-visitas-contactos');
+    expect(getSiguienteCaso('plataforma-agentes-ia')?.slug).toBe('carga-visitas-contactos');
   });
 
-  it('el ciclo pasa por los casos en desarrollo: Carga de visitas → WhatsApp → peluquería', () => {
-    expect(getSiguienteCaso('carga-visitas-contactos')?.slug).toBe('agente-whatsapp-ferreteria');
-    expect(getSiguienteCaso('agente-whatsapp-ferreteria')?.slug).toBe('peluqueria-agente-ia');
+  it('el ciclo pasa por los casos en desarrollo: Carga de visitas → peluquería', () => {
+    expect(getSiguienteCaso('carga-visitas-contactos')?.slug).toBe('peluqueria-agente-ia');
   });
 
   it('es circular: el último caso completo apunta al primero', () => {

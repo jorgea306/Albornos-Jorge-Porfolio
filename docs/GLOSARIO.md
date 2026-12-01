@@ -20,7 +20,7 @@ Términos técnicos que aparecen en los artefactos del portfolio, explicados con
 | Modo framework (React Router) | Forma de usar React Router donde también maneja el build y el prerender, con `react-router.config.ts` y `src/routes.ts`. Es lo que permite declarar el título de `/casos/dallas-note` con la función `meta`. |
 | Spike de verificación | Prueba corta y con tiempo límite para confirmar algo no verificado antes de construir encima. Ejemplo: la primera tarea del slice 1 confirma que el HTML de `/` sale con el CSS de Emotion. |
 | Carga diferida | Pedir un archivo recién cuando hace falta. Ejemplo: los videos de `/casos/dallas-note` usan `preload="none"` y solo muestran su póster hasta que el usuario toca reproducir. |
-| Vitest y Testing Library | Herramientas de pruebas automáticas: Vitest ejecuta las pruebas y Testing Library renderiza componentes como los usa una persona. Ejemplo: probar que `CaseDetail` no muestra diagrama en un caso "En desarrollo". |
+| Vitest y Testing Library | Herramientas de pruebas automáticas: Vitest ejecuta las pruebas y Testing Library renderiza componentes como los usa una persona. Ejemplo: probar que `CaseDetail` no muestra diagrama en un caso "En construcción". |
 | Placeholder `[COMPLETAR]` | Marca en `src/content.ts` o imagen provisoria que indica un dato o captura que Jorge todavía tiene que cargar. |
 | Contraste AA | Nivel mínimo de las pautas de accesibilidad WCAG: el texto normal necesita una relación de 4,5:1 con su fondo. `src/theme.test.ts` lo mide para cada par de colores, como el botón principal sobre la crema. |
 | Fuente variable | Un solo archivo de fuente que contiene todos los pesos. Ejemplo: `@fontsource-variable/inter` sirve los pesos 400, 500 y 600 de Inter con una sola descarga. |
@@ -40,8 +40,16 @@ Términos técnicos que aparecen en los artefactos del portfolio, explicados con
 | Desajuste de hidratación | Diferencia entre el HTML prerenderizado y lo que React dibuja en el navegador la primera vez; React avisa con un error. `useSeccionActiva.ts` lo evita arrancando siempre en la primera sección y cambiando recién dentro de `useEffect`. |
 | Navegación circular | Recorrido en el que, después del último elemento, se vuelve al primero. `getSiguienteCaso()` lo usa para que "Siguiente caso" del último caso completo lleve al Caso A. |
 | Multiempresa (multi-tenant) | Diseño en el que una misma plataforma atiende a varias empresas con sus datos separados. El caso `plataforma-agentes-ia` lo explica sin datos de clientes. |
-| DTO (Data Transfer Object, objeto de transferencia de datos) | Clase que describe la forma de los datos que entran a un endpoint y los valida antes de tocar la base. Aparece en el caso `api-usuarios-nestjs`. |
 | Monorepo | Un solo repositorio con varias aplicaciones. En Dallas Note, la API y la web viven juntas y comparten tipos de TypeScript. |
 | SVG con `role="img"` | Dibujo vectorial que el lector de pantalla trata como una imagen y nombra con su `<title>` y `<desc>`. `DiagramaVertical.tsx` lo usa para que el orden de los pasos se entienda sin ver el dibujo. |
 | Borrado lógico (soft delete) | Marcar un registro como borrado sin eliminarlo de la base, para poder recuperarlo. El caso `carga-visitas-contactos` lo usa en los contactos. |
 | Aislamiento por usuario | Regla que limita cada consulta a los datos del usuario que la hace. En `carga-visitas-contactos`, un vendedor ve solo sus contactos y el administrador ve todos. |
+| Fábrica de software (software factory) | Empresa que desarrolla sistemas a medida para otras empresas. Así se describe a Extrados Software Technology en `trayectoria` de `src/content.ts`. |
+| LLM (Large Language Model, modelo de lenguaje grande) | Modelo de IA que entiende y genera texto, como Claude o Gemini. Aparece en la tecnología de Global dentro de `trayectoria` y en el grupo IA del Stack. |
+| Tool calling (llamado a herramientas) | Capacidad del agente de IA de pedir que se ejecute una función definida en el backend, como buscar un cliente, en lugar de solo responder texto. Se menciona en el logro de Global de `Trajectory.tsx`. |
+| Webhook | Aviso automático que un sistema envía a otro cuando ocurre un evento. En Global, los webhooks conectan al agente con los sistemas de cada empresa. |
+| SDD (Spec-Driven Development, desarrollo guiado por especificación) | Forma de trabajar en la que primero se escribe qué debe hacer el sistema y después se construye a partir de eso. En Extrados, Jorge la incorporó al equipo con asistentes de IA. |
+| Scrum | Método de trabajo en equipo con entregas parciales en ciclos cortos llamados sprints. En Extrados los sprints duraban de 1 a 2 semanas. |
+| Code review (revisión de código) | Un desarrollador lee el código de otro antes de incorporarlo, para detectar errores y mantener un estilo común. Es parte del cargo de Líder de Tecnología React en `trayectoria`. |
+| Principios SOLID | Cinco reglas para escribir código que sea fácil de cambiar sin romper lo que ya funciona. Figuran como chip del grupo Metodologías en `stack`. |
+| Línea de tiempo accesible | Lista ordenada (`<ol>`) cuyo orden lo da el HTML, no el JavaScript; la línea y los puntos son solo decoración con CSS. `Trajectory.tsx` la usa para las empresas de Trayectoria. |

@@ -17,10 +17,10 @@ interface Props {
   cv?: Descarga;
 }
 
-// Sobre mí: bio, botones de perfil y la tarjeta de Stack. La foto y el CV solo aparecen si su archivo ya existe
+// Sobre mí: bio breve, formación, botones de perfil y la tarjeta de Stack (la experiencia está en Trayectoria). La foto y el CV solo aparecen si su archivo ya existe
 // (`pendiente` en false); si no, se muestra un avatar con iniciales y no hay botón de descarga.
 export default function About({ foto = sobreMi.foto, cv = sobreMi.cv }: Props) {
-  const { encabezado, subtitulo, parrafos } = sobreMi;
+  const { encabezado, subtitulo, parrafos, formacion } = sobreMi;
   return (
     <SectionBlock id={sobreMi.id} titulo={encabezado.titulo} etiqueta={encabezado.etiqueta} bajada={subtitulo}>
       <Box sx={{ display: 'grid', gap: { xs: 4, md: 6 }, gridTemplateColumns: { xs: '1fr', md: '1.1fr 1fr' } }}>
@@ -58,6 +58,19 @@ export default function About({ foto = sobreMi.foto, cv = sobreMi.cv }: Props) {
               {parrafo}
             </Typography>
           ))}
+          <Typography variant="h5" component="h3" sx={{ mt: 3, mb: 1 }}>
+            {formacion.titulo}
+          </Typography>
+          <Box component="ul" sx={{ display: 'grid', gap: 0.5, listStyle: 'none', m: 0, p: 0, maxWidth: '60ch' }}>
+            {formacion.items.map((estudio) => (
+              <li key={estudio.titulo}>
+                <Typography component="span" sx={{ display: 'block' }}>{estudio.titulo}</Typography>
+                <Typography component="span" color="text.secondary" sx={{ display: 'block' }}>
+                  {[estudio.institucion, estudio.periodo].filter(Boolean).join(' · ')}
+                </Typography>
+              </li>
+            ))}
+          </Box>
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, mt: 3 }}>
             <Button variant="contained" href={linkedin.url}>
               {linkedin.texto}

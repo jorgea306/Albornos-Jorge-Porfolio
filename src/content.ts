@@ -3,6 +3,9 @@ import type { Ancla, Caso, Contenido, Medio } from './content.types';
 // Marca todo dato que falta. content.test.ts y, mas adelante, scripts/listar-pendientes.mjs lo buscan.
 export const COMPLETAR = '[COMPLETAR]';
 
+// Texto visible del estado de los casos 'en-desarrollo'. Se usa en la fila de metadatos del detalle.
+const ESTADO_EN_CONSTRUCCION = 'En construcción';
+
 const OG_GENERAL = '/og/general.png';
 
 // Anclas de las secciones del Inicio. La barra, el pie y los botones del Hero apuntan a ellas.
@@ -11,6 +14,7 @@ const ANCLA = {
   servicios: 'servicios',
   casos: 'casos',
   proceso: 'proceso',
+  trayectoria: 'trayectoria',
   sobreMi: 'sobre-mi',
   contacto: 'contacto',
 } satisfies Record<string, Ancla>;
@@ -33,8 +37,7 @@ function casoBase(
     metadatos: {
       rol: COMPLETAR,
       stack: [],
-      duracion: COMPLETAR,
-      estado: datos.estado === 'en-desarrollo' ? 'En desarrollo' : COMPLETAR,
+      estado: datos.estado === 'en-desarrollo' ? ESTADO_EN_CONSTRUCCION : COMPLETAR,
     },
     problema: COMPLETAR,
     solucion: [],
@@ -61,6 +64,7 @@ export const content: Contenido = {
       { texto: 'Servicios', ancla: ANCLA.servicios },
       { texto: 'Casos', ancla: ANCLA.casos },
       { texto: 'Proceso', ancla: ANCLA.proceso },
+      { texto: 'Trayectoria', ancla: ANCLA.trayectoria },
       { texto: 'Sobre mí', ancla: ANCLA.sobreMi },
     ],
     hablemos: 'Hablemos',
@@ -71,7 +75,7 @@ export const content: Contenido = {
     migas: { etiqueta: 'Migas de pan', casos: 'Casos' },
   },
   redes: {
-    linkedin: { texto: 'LinkedIn', url: COMPLETAR },
+    linkedin: { texto: 'LinkedIn', url: 'https://linkedin.com/in/jorge-albornos' },
     github: { texto: 'GitHub', url: 'https://github.com/jorgea306' },
   },
   inicio: {
@@ -100,13 +104,13 @@ export const content: Contenido = {
         ],
       },
     },
-    // "Tech Lead" y "Multiempresa" están confirmados por Jorge. "4+ años" sigue con COMPLETAR (falta el mes de ingreso a Extrados) y npm run verify lo marca.
+    // Datos confirmados por Jorge: "4+ años" sale de febrero de 2022 (ingreso a Extrados) y el cargo es "Líder de Tecnología React".
     destacados: {
       etiqueta: 'Datos destacados',
       items: [
         { valor: '652', descripcion: 'productos cargados en 6,5 minutos con un script' },
-        { valor: `4+ años ${COMPLETAR}`, descripcion: 'desarrollando software en producción' },
-        { valor: 'Tech Lead', descripcion: 'experiencia liderando el frontend en React' },
+        { valor: '4+ años', descripcion: 'desarrollando software en producción' },
+        { valor: 'Líder de Tecnología React', descripcion: 'a cargo de un equipo de frontend de 3 desarrolladores' },
         { valor: 'Multiempresa', descripcion: 'agentes con datos aislados y acciones auditadas' },
       ],
     },
@@ -160,7 +164,7 @@ export const content: Contenido = {
       leerCompleto: 'Leer el caso completo',
       verCaso: 'Ver caso',
       imagenPendiente: 'Captura pendiente',
-      laboratorio: { titulo: 'Laboratorio', etiqueta: 'EN DESARROLLO' },
+      laboratorio: { titulo: 'Laboratorio', etiqueta: 'EN CONSTRUCCIÓN' },
     },
     proceso: {
       id: ANCLA.proceso,
@@ -187,15 +191,103 @@ export const content: Contenido = {
         },
       ],
     },
-    // Bio con la experiencia en Extrados y Global (texto de Jorge, 2026-11-09). Siguen con COMPLETAR el mes de ingreso en 2022 y lo que hace hoy (después de septiembre de 2026), así npm run verify bloquea la publicación. El título técnico y los archivos de foto y CV siguen pendientes.
+    // Experiencia laboral completa en dos empresas (datos de Jorge, 2026-11-16). Las empresas se nombran; los clientes finales nunca.
+    // Empresas y cargos van del más reciente al más antiguo. Cada logro está escrito como beneficio para un dueño de negocio.
+    trayectoria: {
+      id: ANCLA.trayectoria,
+      encabezado: {
+        etiqueta: '04 / TRAYECTORIA',
+        titulo: 'Trayectoria',
+        bajada:
+          'Más de 4 años desarrollando software en JavaScript y TypeScript: empecé en frontend con React, lideré un equipo y hoy me especializo en backend y en agentes de IA. Actualmente trabajo como freelance.',
+      },
+      empresas: [
+        {
+          nombre: 'Global',
+          rubro: 'Plataforma de agentes de IA para empresas',
+          periodo: 'Marzo – septiembre de 2026',
+          cargos: [
+            {
+              titulo: 'Desarrollador Backend y Agentes de IA',
+              periodo: 'Marzo – septiembre de 2026',
+              logros: [
+                'Convertí un motor de IA externo en un producto que las empresas pueden usar, con la lógica de negocio y la coordinación de los agentes desarrolladas en NestJS.',
+                'Cada empresa cliente accede solo a sus propios datos: lo resolví con una arquitectura multiempresa (multi-tenant) y controles de acceso en cada consulta.',
+                'Los agentes ejecutan tareas reales a través de herramientas (tool calling) conectadas con clientes, contactos, calendario y tareas, y cada acción queda registrada para auditarla.',
+                'Sumé resumen automático y clasificación de casos con métricas de control, avisos automáticos entre sistemas (webhooks) y pantallas en React para configurar y ver los agentes.',
+              ],
+            },
+          ],
+          stack: ['NestJS', 'TypeScript', 'Node.js', 'React', 'LLMs', 'Tool calling', 'Multi-tenant', 'Webhooks'],
+        },
+        {
+          nombre: 'Extrados Software Technology',
+          rubro: 'Fábrica de software (desarrolla sistemas a medida para otras empresas)',
+          periodo: 'Febrero de 2022 – marzo de 2026',
+          cargos: [
+            {
+              titulo: 'Líder de Tecnología React',
+              periodo: 'Enero de 2025 – marzo de 2026',
+              logros: [
+                'Lideré un equipo de frontend de 3 desarrolladores: revisé su código, resolví dudas técnicas y los acompañé cada día para sostener la calidad de las entregas.',
+                'Unifiqué las funciones y los estilos compartidos del frontend, lo que ahorró tiempo de desarrollo y mejoró la calidad.',
+                'Di clases de React en la academia interna de la empresa.',
+                'Incorporé asistentes de IA al flujo del equipo con desarrollo guiado por especificación (SDD: primero se escribe qué debe hacer el sistema y después se construye), con la herramienta Gentle AI, para mejorar la productividad.',
+              ],
+            },
+            {
+              titulo: 'Desarrollador Full Stack',
+              periodo: 'Febrero de 2022 – enero de 2025',
+              logros: [
+                'Trabajé en equipos de 3 a 6 personas con Scrum (entregas parciales en ciclos de 1 a 2 semanas), para que el cliente viera avances seguidos.',
+                'Desarrollé el backend siempre con NestJS y el frontend con React; en un proyecto usé Vue 2.',
+                'Participé en proyectos de rubros muy distintos: desde una plataforma web y un sistema de cobros hasta una red social.',
+              ],
+            },
+          ],
+          proyectos: [
+            { rubro: 'Plataforma web para una federación de vuelo', rol: 'Frontend', tecnologia: 'React' },
+            { rubro: 'Sistema de cobros con Posnet para una empresa de Perú', rol: 'Frontend', tecnologia: 'Vue 2' },
+            {
+              rubro: 'Red social de servicios (búsqueda de servicios técnicos, como reparación de aires acondicionados)',
+              rol: 'Backend',
+              tecnologia: 'NestJS',
+            },
+            { rubro: 'Red social', rol: 'Full stack', tecnologia: 'React y NestJS' },
+            { rubro: 'Plataforma web para una prepaga médica', rol: 'Frontend', tecnologia: 'React' },
+            { rubro: 'Landing page para una empresa de productos químicos', rol: 'Frontend', tecnologia: 'React' },
+          ],
+          stack: ['React', 'Redux', 'Vue 2', 'TypeScript', 'NestJS', 'TypeORM', 'MySQL', 'MongoDB', 'AWS EC2'],
+        },
+      ],
+      rotulos: {
+        proyectos: 'Tipos de proyecto (clientes confidenciales)',
+        stack: 'Tecnologías',
+        confidencial: 'Clientes confidenciales: sin nombres ni capturas.',
+      },
+    },
+    // La experiencia en detalle vive en Trayectoria; la bio queda breve y no repite fechas ni cargos. Siguen pendientes los archivos de foto y CV.
     sobreMi: {
       id: ANCLA.sobreMi,
-      encabezado: { etiqueta: '04 / SOBRE MÍ', titulo: 'Jorge Albornos' },
-      subtitulo: `Técnico Superior en Desarrollo de Software ${COMPLETAR}`,
+      encabezado: { etiqueta: '05 / SOBRE MÍ', titulo: 'Jorge Albornos' },
+      subtitulo: 'Técnico Superior en Desarrollo de Software',
       parrafos: [
-        `Soy desarrollador full stack y trabajo desde Córdoba, Argentina. Entre 2022 (mes de ingreso: ${COMPLETAR}) y marzo de 2026 trabajé en Extrados Software Technology: entré como Full Stack Developer y llegué a React Tech Lead, coordinando el equipo de frontend, haciendo code reviews, definiendo la arquitectura y acompañando a otros desarrolladores. Después, hasta septiembre de 2026, en Global armé el backend de una plataforma de agentes de IA con NestJS y TypeScript.`,
-        `Hoy me dedico sobre todo a agentes de IA que usan herramientas y dejan registro de cada acción, y a automatizar tareas repetitivas para que un equipo recupere horas de trabajo. ${COMPLETAR}`,
+        'Soy desarrollador full stack y trabajo desde Córdoba, Argentina. Desde febrero de 2022 desarrollo software: pasé por Extrados Software Technology y por Global. El recorrido completo está en la sección Trayectoria.',
+        'Hoy trabajo como freelance y me dedico sobre todo a agentes de IA que usan herramientas y dejan registro de cada acción, y a automatizar tareas repetitivas para que un equipo recupere horas de trabajo.',
       ],
+      formacion: {
+        titulo: 'Formación',
+        items: [
+          {
+            titulo: 'Técnico Superior en Desarrollo de Software',
+            institucion: 'Instituto Superior General San Martín',
+            periodo: '2016–2019',
+          },
+          { titulo: 'PILIS (Programa de Inclusión Laboral en la Industria del Software)', institucion: 'Clúster Tecnológico Catamarca', periodo: '2020' },
+          { titulo: 'Metodologías Ágiles', institucion: 'INCLUIT', periodo: '2020' },
+          { titulo: 'Introducción a la Programación (Python)', institucion: 'Universidad Nacional de Catamarca' },
+        ],
+      },
       foto: {
         tipo: 'imagen',
         archivo: 'retrato.webp',
@@ -206,18 +298,48 @@ export const content: Contenido = {
       },
       cv: { archivo: 'cv-jorge-albornos.pdf', texto: 'Descargar CV', pendiente: true },
     },
-    // Orden de la spec (sec R10): Backend, IA, Frontend, Datos, Cloud.
+    // Orden de la spec (sec R10): Backend, IA, Frontend, Datos, Cloud. Metodologías se suma al final (habilidades de Jorge, 2026-11-16).
     stack: {
       titulo: 'Stack',
       grupos: [
-        { titulo: 'Backend', tecnologias: ['Node.js', 'NestJS', 'TypeScript', 'TypeORM', 'JWT y OAuth2'] },
+        { titulo: 'Backend', tecnologias: ['Node.js', 'NestJS', 'TypeScript', 'APIs REST', 'TypeORM', 'JWT y OAuth2'] },
         {
           titulo: 'IA',
-          tecnologias: ['Agentes con herramientas', 'Webhooks', 'Auditoría de acciones', 'Multiempresa'],
+          tecnologias: [
+            'Agentes con herramientas',
+            'Orquestación de agentes',
+            'Integración de LLMs por API',
+            'Webhooks',
+            'Auditoría de acciones',
+            'Multiempresa',
+            'Desarrollo guiado por especificación',
+            'Claude Code',
+            'Gemini',
+            'GitHub Copilot',
+          ],
         },
-        { titulo: 'Frontend', tecnologias: ['React', 'TypeScript', 'Material UI', 'React Router'] },
+        {
+          titulo: 'Frontend',
+          tecnologias: [
+            'React',
+            'Redux Toolkit',
+            'Context API y Hooks',
+            'Vue.js',
+            'TypeScript',
+            'JavaScript (ES6+)',
+            'HTML5 y CSS3',
+            'Material UI',
+            'Styled Components',
+            'React Router',
+            'Diseño responsivo',
+          ],
+        },
         { titulo: 'Datos', tecnologias: ['MySQL', 'MongoDB', 'Firebase'] },
-        { titulo: 'Cloud', tecnologias: ['AWS EC2', 'Vercel'] },
+        {
+          titulo: 'Cloud y herramientas',
+          tecnologias: ['AWS EC2', 'Vercel', 'Certificados SSL/TLS', 'Git', 'GitHub y GitLab', 'Postman'],
+        },
+        { titulo: 'Metodologías', tecnologias: ['Scrum', 'Code reviews', 'Mentoría', 'Principios SOLID'] },
       ],
     },
     contacto: {
@@ -244,7 +366,7 @@ export const content: Contenido = {
     seoTitulo: 'Página no encontrada | Jorge Albornos',
   },
   detalle: {
-    metadatos: { rol: 'Rol', stack: 'Stack', duracion: 'Duración', estado: 'Estado' },
+    metadatos: { rol: 'Rol', stack: 'Stack', estado: 'Estado' },
     resultados: 'Resultados',
     estimado: 'Estimado',
     indice: 'En este caso',
@@ -260,8 +382,8 @@ export const content: Contenido = {
     cta: { pregunta: '¿Tenés un problema parecido?', accion: 'Hablemos →' },
   },
   // El orden de este arreglo es el orden de las tarjetas del Inicio y de "Siguiente caso":
-  // Caso A (destacado), Dallas Note, Plataforma de agentes y API de usuarios; después los "en desarrollo" (Laboratorio):
-  // primero la carga de visitas y contactos y al final el agente de WhatsApp y la peluquería (los tres con detalle completo).
+  // Caso A (destacado), Dallas Note, Plataforma de agentes; después los "en desarrollo" (Laboratorio):
+  // primero la carga de visitas y contactos y al final la peluquería (los dos con detalle completo).
   casos: [
     casoBase({
       slug: 'carga-masiva-productos',
@@ -279,11 +401,11 @@ export const content: Contenido = {
         resultado: '652 productos en 6,5 minutos',
       },
       progreso: { texto: 'planilla.xlsx · 2 columnas → 652 / 652 productos · 6,5 min', valor: 100 },
-      // Textos del detalle cargados desde el texto final de Jorge (2026-11-09). La duración sigue pendiente.
+      // Textos del detalle cargados desde el texto final de Jorge (2026-11-09).
       tituloLargo: 'De una planilla de dos columnas a una tienda online completa en minutos',
       bajada:
         'Un script de Node.js convierte una planilla de dos columnas en el catálogo completo de una tienda online: 652 productos en 6,5 minutos.',
-      metadatos: { rol: 'Desarrollo completo', stack: ['Node.js'], duracion: COMPLETAR, estado: 'En uso' },
+      metadatos: { rol: 'Desarrollo completo', stack: ['Node.js'], estado: 'En uso' },
       problema:
         'Una tienda online necesitaba publicar su catálogo de 652 productos. Cargarlos uno por uno desde el panel de la tienda llevaría unas 43,5 horas (estimado: 4 minutos por producto), y cualquier error de tipeo habría que corregirlo a mano.',
       solucion: [
@@ -318,15 +440,15 @@ export const content: Contenido = {
         { valor: '43,5 h', etiqueta: 'estimado a mano (652 productos × 4 min)', tipo: 'estimado' },
         { valor: '2', etiqueta: 'columnas de entrada', tipo: 'medido' },
       ],
-      // Imagen principal del detalle (1200×480). Jorge la exporta a public/casos/carga-masiva-productos/principal.webp y pasa `pendiente` a false.
+      // Imagen principal del detalle (1200×480), en public/casos/carga-masiva-productos/principal.webp.
       medios: [
         {
           tipo: 'imagen',
           archivo: 'principal.webp',
-          alt: 'Planilla de dos columnas y tienda online con los 652 productos cargados',
+          alt: 'Ilustración: una planilla de dos columnas pasa por el script y se convierte en 652 productos cargados en 6,5 minutos',
           ancho: 1200,
           alto: 480,
-          pendiente: true,
+          pendiente: false,
         },
       ],
       aprendizajes: [
@@ -349,8 +471,7 @@ export const content: Contenido = {
       metadatos: {
         rol: 'Proyecto propio · diseño, backend, frontend y deploy',
         stack: ['NestJS', 'Prisma', 'PostgreSQL', 'React', 'Vite', 'TypeScript'],
-        duracion: COMPLETAR,
-        estado: COMPLETAR,
+        estado: 'Terminado y desplegado',
       },
       problema:
         'Las listas de tareas comunes muestran todo al mismo nivel: lo urgente se mezcla con lo importante y las fechas se pasan sin aviso. Necesitaba una herramienta para organizar la semana, ver de un vistazo qué hacer primero y recibir alertas antes de que algo se venciera.',
@@ -386,9 +507,9 @@ export const content: Contenido = {
         { valor: 'USD 0', etiqueta: 'de infraestructura, en planes gratuitos sin tarjeta', tipo: 'medido' },
       ],
       aprendizajes: [
-        `Se puede desplegar un stack completo sin costo y sin cargar tarjeta combinando Render, Neon y Cloudflare Pages; la contracara es el arranque en frío de la API en el plan gratuito. ${COMPLETAR}`,
+        'Se puede desplegar un stack completo sin costo y sin cargar tarjeta combinando Render, Neon y Cloudflare Pages.',
         'Un monorepo con tipos compartidos evita que el frontend y el backend se desincronicen.',
-        COMPLETAR,
+        'Guardar la información en memoria evita que se note el arranque en frío de la API en el plan gratuito: el usuario no percibe la demora.',
       ],
     }),
     casoBase({
@@ -405,9 +526,19 @@ export const content: Contenido = {
         'Capa de lógica de negocio y orquestación sobre un motor de IA externo, para que varias empresas usen agentes con sus datos separados y sus acciones auditadas.',
       metadatos: {
         rol: 'Desarrollador backend y agentes de IA',
-        stack: ['NestJS', 'TypeScript', 'Express/Node (servicios previos)', COMPLETAR],
-        duracion: 'Marzo – septiembre de 2026',
-        estado: COMPLETAR,
+        stack: [
+          'NestJS',
+          'TypeScript',
+          'Express/Node (servicios previos)',
+          'MySQL',
+          'PostgreSQL',
+          'MongoDB',
+          'Mongoose',
+          'TypeORM',
+          'Claude',
+          'Gemini',
+        ],
+        estado: 'En pausa',
       },
       problema:
         'Un motor de IA por sí solo responde preguntas, pero no sabe a qué empresa pertenece cada usuario, qué datos puede ver ni qué acciones tiene permitido ejecutar. Para ofrecer agentes a varias empresas hacía falta una capa intermedia que separara los datos de cada una y dejara registro de todo lo que hace el agente.',
@@ -419,7 +550,7 @@ export const content: Contenido = {
         'El servicio central de agentes actúa como orquestador: configura cada agente (instrucciones, herramientas y modelo de respaldo) y ejecuta las llamadas a herramientas, pero no invoca modelos directamente.',
         'Un clasificador y un resumen automático de casos con métricas de calidad.',
         'Integraciones de negocio (clientes, contactos, calendario y tareas) expuestas como herramientas del agente.',
-        `Autenticación con JWT / OAuth2. ${COMPLETAR}`,
+        'Autenticación con JWT / OAuth2.',
       ],
       arquitectura: {
         diagrama: 'agentes-multiempresa',
@@ -444,57 +575,13 @@ export const content: Contenido = {
         },
       },
       // Sin cifras publicables: no hay `resultados` y la página no muestra la fila de tarjetas.
-      aprendizajes: [COMPLETAR, COMPLETAR],
-    }),
-    casoBase({
-      slug: 'api-usuarios-nestjs',
-      titulo: 'API de usuarios con NestJS',
-      resumen: 'API REST para gestionar usuarios, hecha con NestJS y MongoDB y documentada con Swagger.',
-      estado: 'publicado',
-      variante: 'completa',
-      chips: ['NestJS', 'MongoDB', 'Swagger'],
-      imagenTarjeta: imagenTarjeta('Documentación Swagger de la API de usuarios'),
-      tituloLargo: 'Una API de usuarios ordenada, segura y documentada',
-      bajada: 'API REST para gestionar usuarios, hecha con NestJS y MongoDB y documentada con Swagger.',
-      metadatos: {
-        rol: 'Desarrollo completo',
-        stack: ['NestJS', 'TypeScript', 'MongoDB', 'Swagger'],
-        duracion: COMPLETAR,
-        estado: COMPLETAR,
-      },
-      problema:
-        'Casi cualquier sistema necesita registrar usuarios, validar sus datos y controlar quién accede a qué. Hacerlo de forma improvisada deja huecos de seguridad y endpoints que nadie más sabe cómo usar.',
-      solucion: [
-        'NestJS con módulos, controladores y servicios separados, para que cada parte tenga una sola responsabilidad.',
-        'Validación de los datos de entrada con DTOs antes de que lleguen a la base.',
-        `MongoDB para guardar los usuarios. ${COMPLETAR}`,
-        'Documentación automática con Swagger: cualquiera puede probar los endpoints desde el navegador.',
-        COMPLETAR,
+      aprendizajes: [
+        'Un agente no se puede dejar a su criterio con los datos de cada empresa. Lo más seguro fue que cada consulta llegue con su empresa identificada y que el backend revise los permisos antes de que el agente vea nada.',
+        'Al agente le di solo las herramientas que yo definí en el backend, y cada cosa que hace queda registrada. Así siempre se puede saber quién pidió qué y qué pasó, y el agente no hace nada fuera de lo permitido.',
       ],
-      arquitectura: {
-        diagrama: 'api-usuarios',
-        descripcion: 'Flujo de una llamada: el cliente llama, el DTO valida, el servicio consulta MongoDB y Swagger documenta.',
-        etiquetas: {
-          titulo: 'Diagrama del flujo de la API de usuarios',
-          cliente: 'Cliente',
-          clienteDetalle1: 'Llama a un endpoint: crear,',
-          clienteDetalle2: 'listar, editar o borrar usuarios',
-          validacion: 'Validación',
-          validacionDetalle: 'El DTO revisa los datos',
-          servicio: 'Servicio (MongoDB)',
-          servicioDetalle1: 'Aplica la lógica y',
-          servicioDetalle2: 'consulta MongoDB',
-          swagger: 'Swagger',
-          swaggerDetalle1: 'Documenta cada endpoint',
-          swaggerDetalle2: 'con ejemplos',
-        },
-      },
-      // El texto fuente no trae números para este caso: la tarjeta queda como pendiente.
-      resultados: [{ valor: COMPLETAR, etiqueta: COMPLETAR, tipo: 'medido' }],
-      aprendizajes: [COMPLETAR, COMPLETAR],
     }),
-    // Caso en desarrollo con variante completa: va al Laboratorio del Inicio y tiene detalle completo.
-    // Los datos que Jorge marcó como "a confirmar" llevan COMPLETAR. Sin volúmenes del negocio ni nombre interno del proyecto.
+    // Caso en construcción con variante completa: va al Laboratorio del Inicio y tiene detalle completo.
+    // Los datos que Jorge marcó como "a confirmar" llevan COMPLETAR. Sin cifras, volúmenes del negocio ni nombre interno del proyecto.
     casoBase({
       slug: 'carga-visitas-contactos',
       titulo: 'Carga de visitas y contactos',
@@ -506,10 +593,9 @@ export const content: Contenido = {
       bajada:
         'Sistema para que un equipo de vendedores registre visitas y contactos, con perfiles de vendedor y administrador y los datos aislados por usuario.',
       metadatos: {
-        rol: `${COMPLETAR} · diseño, backend y frontend`,
+        rol: 'Desarrollador y diseñador full stack · proyecto para un cliente',
         stack: ['NestJS', 'Prisma', 'PostgreSQL (Neon)', 'React', 'TypeScript', 'Monorepo con pnpm'],
-        duracion: COMPLETAR,
-        estado: 'En desarrollo',
+        estado: ESTADO_EN_CONSTRUCCION,
       },
       problema:
         'Los vendedores registraban sus visitas y contactos sin un sistema central. El administrador no podía consultar lo que cargaba cada uno, y no había forma de asegurar que un vendedor no viera los contactos de otro.',
@@ -541,63 +627,10 @@ export const content: Contenido = {
           datosDetalle: 'Guarda los contactos y las visitas',
         },
       },
-      resultados: [
-        { valor: '2', etiqueta: `perfiles: administrador y vendedor ${COMPLETAR}`, tipo: 'medido' },
-        {
-          valor: '188',
-          etiqueta: `pruebas automáticas (93 unitarias y 95 de integración, al 6 de noviembre) ${COMPLETAR}`,
-          tipo: 'medido',
-        },
-      ],
+      // En construcción: sin cifras publicables, así que no hay `resultados` y la página no muestra la fila de tarjetas.
       aprendizajes: [
-        `Centralizar la regla de "quién ve qué" en un único punto y probarla con un vendedor A, uno B y un administrador evita fugas de datos entre usuarios. ${COMPLETAR}`,
-        `Probar la conexión a Neon antes de armar el resto reveló que el arranque en frío tarda unos 2,4 segundos. ${COMPLETAR}`,
-      ],
-    }),
-    casoBase({
-      slug: 'agente-whatsapp-ferreteria',
-      titulo: 'Agente de WhatsApp para ferretería',
-      resumen: 'Demostración de un agente que atiende consultas por WhatsApp, probado con una ferretería ficticia.',
-      estado: 'en-desarrollo',
-      variante: 'completa',
-      tituloLargo: 'Un agente que responde por WhatsApp lo que hoy contesta el mostrador',
-      bajada: 'Demostración de un agente que atiende consultas por WhatsApp, probado con una ferretería ficticia.',
-      metadatos: {
-        rol: 'Proyecto propio',
-        stack: [COMPLETAR],
-        duracion: COMPLETAR,
-        estado: 'En desarrollo',
-      },
-      problema:
-        'En un comercio chico, gran parte de los mensajes de WhatsApp son siempre las mismas preguntas: si hay stock, cuánto sale algo, a qué hora abren. Responderlas a mano interrumpe la atención en el mostrador y, fuera de horario, los clientes se quedan sin respuesta.',
-      solucion: [
-        'Un agente que entiende la consulta y usa herramientas para buscar productos, precios y horarios.',
-        'Probado con una ferretería ficticia, con catálogo y preguntas de ejemplo.',
-        `Cuando la consulta excede al agente, la deriva a una persona. ${COMPLETAR}`,
-      ],
-      arquitectura: {
-        diagrama: 'agente-whatsapp',
-        descripcion:
-          'Flujo de un mensaje: el cliente escribe por WhatsApp, el agente detecta la intención, las herramientas consultan el catálogo y la respuesta vuelve al cliente.',
-        etiquetas: {
-          titulo: 'Diagrama del agente de WhatsApp para ferretería',
-          cliente: 'Cliente',
-          clienteDetalle: 'Escribe por WhatsApp',
-          agente: 'Agente',
-          agenteDetalle1: 'Detecta la intención',
-          agenteDetalle2: '(stock, precio, horario)',
-          herramientas: 'Herramientas',
-          herramientasDetalle: 'Consultan el catálogo',
-          respuesta: 'Respuesta',
-          respuestaDetalle1: 'Vuelve al cliente',
-          respuestaDetalle2: 'por WhatsApp',
-        },
-      },
-      // En desarrollo: sin cifras, así que no hay `resultados` y la página no muestra la fila de tarjetas.
-      // El segundo aprendizaje queda pendiente para que la lista tenga los 2 ítems que pide la plantilla completa.
-      aprendizajes: [
-        'Habilitar la API de WhatsApp Business no depende solo del código: Meta revisa y aprueba cada alta, y en un intento de integración real el alta fue rechazada aunque se cumplían los requisitos. Hay que contemplar ese paso desde el principio.',
-        COMPLETAR,
+        'Decidí que la regla de "quién ve qué" viva en un solo lugar, el aislamiento por usuario, y no repartida en cada consulta. Así hay un único punto para revisar y probar cuando termine el sistema.',
+        'Cada alta lleva un identificador generado por el cliente, así que repetir un envío no duplica datos. Lo pensé para poder cargar sin conexión más adelante.',
       ],
     }),
     casoBase({
@@ -612,9 +645,8 @@ export const content: Contenido = {
         'Sistema para peluquerías con gestión de turnos, cobros y comisiones, y un agente de IA que atiende consultas y propone cortes a partir de una foto.',
       metadatos: {
         rol: 'Proyecto propio · diseño, backend, web y mobile',
-        stack: ['TypeScript', `NestJS ${COMPLETAR}`, 'React', 'React Native (Expo)'],
-        duracion: COMPLETAR,
-        estado: 'En desarrollo',
+        stack: ['TypeScript', 'NestJS', 'React', 'React Native (Expo)'],
+        estado: ESTADO_EN_CONSTRUCCION,
       },
       problema:
         'En una peluquería los turnos se anotan en papel o por WhatsApp, las comisiones de cada peluquero se calculan a mano al final del mes y el cliente muchas veces no sabe qué corte le quedaría bien hasta que está sentado en el sillón.',
@@ -645,8 +677,11 @@ export const content: Contenido = {
           localDetalle2: 'comisiones desde la web',
         },
       },
-      // En desarrollo: sin cifras, así que no hay `resultados` y la página no muestra la fila de tarjetas.
-      aprendizajes: [COMPLETAR, COMPLETAR],
+      // En construcción: sin cifras, así que no hay `resultados` y la página no muestra la fila de tarjetas.
+      aprendizajes: [
+        'Hice la web y la app mobile sobre un mismo backend, así que los turnos, los cobros y las comisiones se calculan en un solo lugar y las dos apps muestran siempre lo mismo.',
+        'Usar TypeScript del backend al celular me permite compartir los tipos entre las tres partes. Si cambia un dato, el error aparece al compilar y no cuando lo usa un cliente.',
+      ],
     }),
   ],
 };

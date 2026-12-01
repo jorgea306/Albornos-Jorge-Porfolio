@@ -47,10 +47,10 @@ describe('Services', () => {
 });
 
 describe('StackCard', () => {
-  it('muestra 5 filas en el orden Backend, IA, Frontend, Datos y Cloud, con sus tecnologías', () => {
+  it('muestra 6 filas en el orden Backend, IA, Frontend, Datos, Cloud y herramientas, y Metodologías, con sus tecnologías', () => {
     const { container } = mostrarConTema(<StackCard />);
     const filas = [...container.querySelectorAll('dt')].map((dt) => dt.textContent);
-    expect(filas).toEqual(['Backend', 'IA', 'Frontend', 'Datos', 'Cloud']);
+    expect(filas).toEqual(['Backend', 'IA', 'Frontend', 'Datos', 'Cloud y herramientas', 'Metodologías']);
     expect(filas).toEqual(stack.grupos.map((g) => g.titulo));
     expect(screen.getAllByRole('listitem')).toHaveLength(stack.grupos.flatMap((g) => g.tecnologias).length);
   });

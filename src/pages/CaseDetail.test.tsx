@@ -43,7 +43,7 @@ describe('CaseDetail: Caso A (plantilla completa)', () => {
     const orden = [
       screen.getByRole('navigation', { name: content.navegacion.migas.etiqueta }),
       screen.getByRole('heading', { level: 1 }),
-      screen.getByText(content.detalle.medioPendiente),
+      screen.getByAltText(casoA.medios![0].alt),
       screen.getByRole('list', { name: content.detalle.resultados }),
       ...Object.values(secciones).map((s) => container.querySelector(`#${s.id}`)!),
       screen.getByRole('link', { name: new RegExp(content.detalle.siguiente) }),
@@ -63,14 +63,15 @@ describe('CaseDetail: Caso A (plantilla completa)', () => {
     expect(within(migas).getByText(casoA.titulo)).toHaveAttribute('aria-current', 'page');
   });
 
-  it('la imagen principal pendiente aparece como recuadro rotulado entre el encabezado y los artículos', () => {
+  it('la imagen principal aparece entre el encabezado y los artículos, sin recuadro de captura pendiente', () => {
     const { container } = mostrarCaso(casoA.slug);
-    const recuadro = screen.getByText(content.detalle.medioPendiente);
+    const imagen = screen.getByAltText(casoA.medios![0].alt);
     const h1 = screen.getByRole('heading', { level: 1 });
     const primerArticulo = container.querySelector(`#${secciones.problema.id}`)!;
-    expect(h1.compareDocumentPosition(recuadro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(recuadro.compareDocumentPosition(primerArticulo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(container.querySelector('img')).toBeNull();
+    expect(imagen).toHaveAttribute('src', expect.stringContaining('/casos/carga-masiva-productos/principal.webp'));
+    expect(h1.compareDocumentPosition(imagen) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(imagen.compareDocumentPosition(primerArticulo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByText(content.detalle.medioPendiente)).toBeNull();
   });
 
   it('el índice "En este caso" va antes de los artículos y enlaza a los 4', () => {
@@ -107,9 +108,10 @@ describe('CaseDetail: Caso A (plantilla completa)', () => {
     }
   });
 
-  it('muestra los 4 metadatos, al menos 2 aprendizajes, el terminal y el diagrama de 3 cajas', () => {
+  it('muestra los 3 metadatos (sin Duración), al menos 2 aprendizajes, el terminal y el diagrama de 3 cajas', () => {
     const { container } = mostrarCaso(casoA.slug);
     for (const rotulo of Object.values(content.detalle.metadatos)) expect(screen.getByText(rotulo)).toBeInTheDocument();
+    expect(screen.queryByText(/duraci[oó]n/i)).toBeNull();
     const aprendizajes = container.querySelector<HTMLElement>(`#${secciones.aprendizajes.id}`)!;
     expect(within(aprendizajes).getAllByRole('listitem').length).toBeGreaterThanOrEqual(2);
     expect(container.querySelector(`#${secciones.solucion.id}`)).toHaveTextContent('node cargar-productos.js planilla.xlsx');
@@ -157,7 +159,7 @@ describe('CaseDetail: variante corta y slug desconocido', () => {
   });
 });
 
-describe('CaseDetail: los 7 casos completos y la plantilla corta', () => {
+describe('CaseDetail: los 5 casos completos y la plantilla corta', () => {
   usarCasoCorto();
   // Los casos completos se leen de content.casos al definir el describe, antes de que beforeEach agregue el de prueba.
   const completos = content.casos.filter((c) => c.variante === 'completa');
@@ -174,20 +176,27 @@ describe('CaseDetail: los 7 casos completos y la plantilla corta', () => {
     expect(within(container.querySelector<HTMLElement>(`#${secciones.aprendizajes.id}`)!).getAllByRole('listitem').length).toBeGreaterThanOrEqual(2);
   });
 
-  it('la Plataforma, el agente de WhatsApp y la peluquería no muestran la fila de tarjetas de resultado; Dallas Note y la API sí', () => {
-    for (const slug of ['plataforma-agentes-ia', 'agente-whatsapp-ferreteria', 'peluqueria-agente-ia']) {
+  it('la Plataforma y la peluquería no muestran la fila de tarjetas de resultado; Dallas Note sí', () => {
+    for (const slug of ['plataforma-agentes-ia', 'peluqueria-agente-ia']) {
       mostrarCaso(slug);
       expect(screen.queryByRole('list', { name: content.detalle.resultados }), slug).toBeNull();
       cleanup();
     }
     mostrarCaso('dallas-note');
     expect(within(screen.getByRole('list', { name: content.detalle.resultados })).getAllByRole('listitem')).toHaveLength(3);
-    cleanup();
-    mostrarCaso('api-usuarios-nestjs');
-    expect(within(screen.getByRole('list', { name: content.detalle.resultados })).getAllByRole('listitem')).toHaveLength(1);
   });
 
-  it('Siguiente caso recorre los 7 casos completos en el orden de content.casos y vuelve al Caso A', () => {
+  it('ningún detalle muestra "Duración" y todos muestran la fila Stack; los 2 casos en desarrollo dicen "En construcción"', () => {
+    for (const caso of completos) {
+      mostrarCaso(caso.slug);
+      expect(screen.queryByText(/duraci[oó]n/i), caso.slug).toBeNull();
+      expect(screen.getByText(content.detalle.metadatos.stack), caso.slug).toBeInTheDocument();
+      if (caso.estado === 'en-desarrollo') expect(screen.getByText('En construcción'), caso.slug).toBeInTheDocument();
+      cleanup();
+    }
+  });
+
+  it('Siguiente caso recorre los 5 casos completos en el orden de content.casos y vuelve al Caso A', () => {
     for (const [i, caso] of completos.entries()) {
       mostrarCaso(caso.slug);
       const destino = completos[(i + 1) % completos.length].slug;
@@ -216,7 +225,7 @@ describe('CaseDetail: los 7 casos completos y la plantilla corta', () => {
     expect(forma(cortos[0].slug)).toEqual(forma(completos[0].slug));
   });
 
-  it('los 7 casos tienen h1 y título de la pestaña distintos', () => {
+  it('los 5 casos tienen h1 y título de la pestaña distintos', () => {
     const reales = content.casos.filter((caso) => caso !== CASO_CORTO);
     const h1 = reales.map((caso) => {
       mostrarCaso(caso.slug);
@@ -224,12 +233,12 @@ describe('CaseDetail: los 7 casos completos y la plantilla corta', () => {
       cleanup();
       return texto;
     });
-    expect(new Set(h1).size).toBe(7);
+    expect(new Set(h1).size).toBe(5);
     const titulos = reales.map((caso) => {
       const entradas = meta({ params: { slug: caso.slug } } as never) as { title?: string }[];
       return entradas.find((entrada) => entrada.title)?.title;
     });
     expect(titulos.every(Boolean)).toBe(true);
-    expect(new Set(titulos).size).toBe(7);
+    expect(new Set(titulos).size).toBe(5);
   });
 });

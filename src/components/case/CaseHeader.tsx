@@ -3,7 +3,7 @@ import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import { Link as RouterLink } from 'react-router';
-import { COMPLETAR, content } from '../../content';
+import { content } from '../../content';
 import type { Caso } from '../../content.types';
 import { FUENTE_MONO } from '../../theme';
 
@@ -13,14 +13,15 @@ interface Props {
   caso: Caso;
 }
 
-// Cabecera del detalle: migas, título largo, bajada y fila de metadatos (Rol, Stack, Duración, Estado).
-// La variante corta muestra solo el Estado. Un dato desconocido se ve como COMPLETAR, no como un hueco.
+// Cabecera del detalle: migas, título largo, bajada y fila de metadatos (Rol, Stack, Estado).
+// La variante corta muestra solo el Estado. Un Rol desconocido se ve como COMPLETAR; un Stack vacío omite su fila.
 export default function CaseHeader({ caso }: Props) {
   const { metadatos } = caso;
   const completos = [
     { rotulo: detalle.metadatos.rol, valor: metadatos.rol },
-    { rotulo: detalle.metadatos.stack, valor: metadatos.stack.join(' · ') || COMPLETAR },
-    { rotulo: detalle.metadatos.duracion, valor: metadatos.duracion },
+    ...(metadatos.stack.length > 0
+      ? [{ rotulo: detalle.metadatos.stack, valor: metadatos.stack.join(' · ') }]
+      : []),
   ];
   const filas = caso.variante === 'completa' ? completos : [];
 

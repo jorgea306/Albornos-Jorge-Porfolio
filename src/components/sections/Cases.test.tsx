@@ -7,8 +7,8 @@ import Cases from './Cases';
 const { casos } = content.inicio;
 const titulo = (slug: string) => content.casos.find((c) => c.slug === slug)!.titulo;
 
-// Orden que fija la spec (sec R5): destacado, Dallas Note, Plataforma y API; los "en desarrollo" van al Laboratorio.
-const ORDEN_TARJETAS = ['dallas-note', 'plataforma-agentes-ia', 'api-usuarios-nestjs'];
+// Orden que fija la spec (sec R5): destacado, Dallas Note, Plataforma de agentes; los "en desarrollo" van al Laboratorio.
+const ORDEN_TARJETAS = ['dallas-note', 'plataforma-agentes-ia'];
 const ORDEN_COMPLETO = ['carga-masiva-productos', ...ORDEN_TARJETAS];
 
 describe('Cases', () => {
@@ -18,11 +18,11 @@ describe('Cases', () => {
     expect(screen.getByRole('heading', { level: 2, name: casos.encabezado.titulo })).toBeInTheDocument();
   });
 
-  it('muestra el destacado, 3 tarjetas con imagen y el Laboratorio', () => {
+  it('muestra el destacado, 2 tarjetas con imagen y el Laboratorio', () => {
     const { container } = mostrarConTema(<Cases />);
-    // 1 destacado + 3 tarjetas: los casos en desarrollo no son tarjetas.
-    expect(screen.getAllByRole('article')).toHaveLength(4);
-    expect(screen.getAllByText(casos.imagenPendiente)).toHaveLength(3);
+    // 1 destacado + 2 tarjetas: los casos en desarrollo no son tarjetas.
+    expect(screen.getAllByRole('article')).toHaveLength(3);
+    expect(screen.getAllByText(casos.imagenPendiente)).toHaveLength(2);
     expect(container.querySelector('img')).toBeNull();
     expect(screen.getByRole('heading', { level: 3, name: casos.laboratorio.titulo })).toBeInTheDocument();
   });
@@ -36,8 +36,8 @@ describe('Cases', () => {
     }
   });
 
-  it('respeta el orden de content.casos: destacado, Dallas Note, Plataforma, API y Laboratorio', () => {
-    expect(content.casos.slice(0, 4).map((c) => c.slug)).toEqual(ORDEN_COMPLETO);
+  it('respeta el orden de content.casos: destacado, Dallas Note, Plataforma y Laboratorio', () => {
+    expect(content.casos.slice(0, 3).map((c) => c.slug)).toEqual(ORDEN_COMPLETO);
     mostrarConTema(<Cases />);
     const titulos = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
     expect(titulos).toEqual([...ORDEN_COMPLETO.map(titulo), casos.laboratorio.titulo]);
@@ -46,7 +46,7 @@ describe('Cases', () => {
   it('los casos en desarrollo solo aparecen en el Laboratorio, sin tarjeta ni imagen', () => {
     mostrarConTema(<Cases />);
     const enDesarrollo = content.casos.filter((c) => c.estado === 'en-desarrollo');
-    expect(enDesarrollo).toHaveLength(3);
+    expect(enDesarrollo).toHaveLength(2);
     for (const caso of enDesarrollo) {
       const enlace = screen.getByRole('link', { name: caso.titulo });
       expect(enlace.closest('article'), caso.slug).toBeNull();
