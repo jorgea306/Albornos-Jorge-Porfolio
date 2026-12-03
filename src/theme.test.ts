@@ -62,8 +62,8 @@ describe.each(['light', 'dark'] as const)('pares nuevos de la paleta A en esquem
 
 describe('valores de la tabla de la spec (portfolio-sections R12)', () => {
   it.each([
-    ['light', { fondo: '#f5f2ea', paper: '#ffffff', linea: '#e2ddd0', salvia: '#c6e3cf', arena: '#f3ddb8', texto: '#1f2b24', texto2: '#56635a' }],
-    ['dark', { fondo: '#131a16', paper: '#1a231e', linea: '#27342c', salvia: '#a8d5b8', arena: '#e8cf9e', texto: '#eaf0ec', texto2: '#a3b3a8' }],
+    ['light', { fondo: '#ede0cf', paper: '#f8f4ec', linea: '#cdb79c', salvia: '#a8bfaf', arena: '#cdb79c', texto: '#17251d', texto2: '#47564c' }],
+    ['dark', { fondo: '#12201a', paper: '#192a22', linea: '#2c5a45', salvia: '#a8bfaf', arena: '#cdb79c', texto: '#ede0cf', texto2: '#a8bfaf' }],
   ] as const)('esquema %s', (esquema, v) => {
     const p = theme.colorSchemes[esquema]!.palette;
     expect([p.background.default, p.background.paper, p.divider, p.primary.main, p.secondary.main, p.text.primary, p.text.secondary]).toEqual([
@@ -72,9 +72,9 @@ describe('valores de la tabla de la spec (portfolio-sections R12)', () => {
   });
 
   it('el boton principal coincide con la tabla y la linea 2 es la del esquema oscuro', () => {
-    expect(botonPrincipal.light).toMatchObject({ fondo: '#1f2b24', texto: '#f5f2ea' });
-    expect(botonPrincipal.dark).toMatchObject({ fondo: '#a8d5b8', texto: '#131a16' });
-    expect(lineaFuerte).toBe('#3d5045');
+    expect(botonPrincipal.light).toMatchObject({ fondo: '#2c5a45', texto: '#ede0cf' });
+    expect(botonPrincipal.dark).toMatchObject({ fondo: '#a8bfaf', texto: '#12201a' });
+    expect(lineaFuerte).toBe('#6f9a80');
   });
 });
 

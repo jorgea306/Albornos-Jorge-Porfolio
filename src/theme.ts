@@ -16,14 +16,14 @@ const TOQUE_MINIMO_GRANDE = 52;
 
 // Botón principal: oscuro sobre crema en claro y salvia en oscuro. Un solo lugar para el override y para el test de contraste.
 export const botonPrincipal = {
-  light: { fondo: '#1f2b24', fondoHover: '#34463b', texto: '#f5f2ea' },
-  dark: { fondo: '#a8d5b8', fondoHover: '#bfe3cb', texto: '#131a16' },
+  light: { fondo: '#2c5a45', fondoHover: '#234838', texto: '#ede0cf' },
+  dark: { fondo: '#a8bfaf', fondoHover: '#c0d2c5', texto: '#12201a' },
 };
 
 // "Línea 2" de la paleta: borde de los botones de contorno, solo en oscuro.
-export const lineaFuerte = '#3d5045';
+export const lineaFuerte = '#6f9a80';
 
-// Unico lugar donde se definen los colores. Paleta "Salvia y crema" del diseno de Jorge.
+// Unico lugar donde se definen los colores. Paleta "Salvia y arena" elegida por Jorge: #ede0cf, #cdb79c, #a8bfaf, #6f9a80 y #2c5a45.
 // El salvia (primary) y la arena (secondary) se usan solo en fondos y rellenos:
 // el texto va en text.primary para cumplir contraste AA.
 export const theme = createTheme({
@@ -32,20 +32,20 @@ export const theme = createTheme({
   colorSchemes: {
     light: {
       palette: {
-        primary: { main: '#c6e3cf', contrastText: '#1f2b24' },
-        secondary: { main: '#f3ddb8', contrastText: '#1f2b24' },
-        background: { default: '#f5f2ea', paper: '#ffffff' },
-        text: { primary: '#1f2b24', secondary: '#56635a' },
-        divider: '#e2ddd0',
+        primary: { main: '#a8bfaf', contrastText: '#17251d' },
+        secondary: { main: '#cdb79c', contrastText: '#17251d' },
+        background: { default: '#ede0cf', paper: '#f8f4ec' },
+        text: { primary: '#17251d', secondary: '#47564c' },
+        divider: '#cdb79c',
       },
     },
     dark: {
       palette: {
-        primary: { main: '#a8d5b8', contrastText: '#131a16' },
-        secondary: { main: '#e8cf9e', contrastText: '#131a16' },
-        background: { default: '#131a16', paper: '#1a231e' },
-        text: { primary: '#eaf0ec', secondary: '#a3b3a8' },
-        divider: '#27342c',
+        primary: { main: '#a8bfaf', contrastText: '#12201a' },
+        secondary: { main: '#cdb79c', contrastText: '#12201a' },
+        background: { default: '#12201a', paper: '#192a22' },
+        text: { primary: '#ede0cf', secondary: '#a8bfaf' },
+        divider: '#2c5a45',
       },
     },
   },
