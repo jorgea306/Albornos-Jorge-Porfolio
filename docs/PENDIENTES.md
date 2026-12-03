@@ -2,11 +2,9 @@
 
 Documento generado por `npm run pendientes` a partir de `src/content.ts`. No lo edites a mano: cambiá el contenido y volvé a generarlo.
 
-## Datos con `[COMPLETAR]` (1)
+## Datos con `[COMPLETAR]` (0)
 
-| Campo en `src/content.ts` | Texto actual |
-| --- | --- |
-| `sitio.url` | [COMPLETAR] |
+Nada pendiente.
 
 ## Archivos que faltan (5)
 
