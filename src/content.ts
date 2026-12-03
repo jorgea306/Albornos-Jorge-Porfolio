@@ -54,7 +54,7 @@ export const content: Contenido = {
     titulo: 'Jorge Albornos | Agentes de IA y automatizaciones',
     descripcion:
       'Desarrollador full stack freelance en Córdoba, Argentina. Agentes de IA, APIs y automatizaciones que le ahorran horas de trabajo a tu negocio.',
-    url: COMPLETAR,
+    url: 'https://jorge-albornos.vercel.app',
   },
   navegacion: {
     logo: 'JA',

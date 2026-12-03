@@ -1,3 +1,5 @@
+import { content } from '../content';
+
 interface DatosMeta {
   titulo: string;
   descripcion: string;
@@ -14,7 +16,7 @@ export function metaPagina({ titulo, descripcion, imagen, noindex }: DatosMeta) 
     { property: 'og:type', content: 'website' },
     { property: 'og:title', content: titulo },
     { property: 'og:description', content: descripcion },
-    { property: 'og:image', content: imagen },
+    { property: 'og:image', content: new URL(imagen, content.sitio.url).href },
     ...(noindex ? [{ name: 'robots', content: 'noindex' }] : []),
   ];
 }
