@@ -6,7 +6,7 @@ Documento generado por `npm run pendientes` a partir de `src/content.ts`. No lo 
 
 Nada pendiente.
 
-## Archivos que faltan (5)
+## Archivos que faltan (4)
 
 El nombre tiene que ser exactamente el de la tabla, con las mismas mayúsculas y la misma extensión.
 
@@ -16,7 +16,6 @@ El nombre tiene que ser exactamente el de la tabla, con las mismas mayúsculas y
 | `public/casos/plataforma-agentes-ia/tarjeta.webp` | Tarjeta de "Plataforma de agentes de IA multiempresa": Esquema de la plataforma de agentes de IA multiempresa | 800×450 |
 | `public/retrato.webp` | Foto de Sobre mí: Retrato de Jorge Albornos | 480×480 |
 | `public/cv-jorge-albornos.pdf` | CV para descargar | - |
-| `public/og/general.png` | Imagen al compartir el enlace (Open Graph) | 1200×630 |
 
 ## Cómo cerrar un pendiente
 
