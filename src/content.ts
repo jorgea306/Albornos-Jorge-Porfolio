@@ -520,7 +520,7 @@ export const content: Contenido = {
       estado: 'publicado',
       variante: 'completa',
       chips: ['NestJS', 'TypeScript', 'Agentes'],
-      imagenTarjeta: imagenTarjeta('Esquema de la plataforma de agentes de IA multiempresa'),
+      imagenTarjeta: { ...imagenTarjeta('Esquema de la plataforma de agentes de IA multiempresa'), pendiente: false },
       tituloLargo: 'Agentes de IA para varias empresas, con datos aislados y cada acción registrada',
       bajada:
         'Capa de lógica de negocio y orquestación sobre un motor de IA externo, para que varias empresas usen agentes con sus datos separados y sus acciones auditadas.',
