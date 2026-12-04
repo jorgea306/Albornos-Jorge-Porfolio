@@ -18,13 +18,13 @@ describe('Cases', () => {
     expect(screen.getByRole('heading', { level: 2, name: casos.encabezado.titulo })).toBeInTheDocument();
   });
 
-  it('muestra el destacado, 2 tarjetas (una con imagen, otra pendiente) y el Laboratorio', () => {
+  it('muestra el destacado, 2 tarjetas con imagen y el Laboratorio', () => {
     const { container } = mostrarConTema(<Cases />);
     // 1 destacado + 2 tarjetas: los casos en desarrollo no son tarjetas.
     expect(screen.getAllByRole('article')).toHaveLength(3);
-    expect(screen.getAllByText(casos.imagenPendiente)).toHaveLength(1);
+    expect(screen.queryByText(casos.imagenPendiente)).toBeNull();
     const imagenes = [...container.querySelectorAll('img')].map((img) => img.getAttribute('src'));
-    expect(imagenes).toEqual(['/casos/plataforma-agentes-ia/tarjeta.webp']);
+    expect(imagenes).toEqual(['/casos/dallas-note/tarjeta.webp', '/casos/plataforma-agentes-ia/tarjeta.webp']);
     expect(screen.getByRole('heading', { level: 3, name: casos.laboratorio.titulo })).toBeInTheDocument();
   });
 

@@ -5,8 +5,8 @@ import { mostrarConTema } from '../../test/render';
 import About from './About';
 
 const { sobreMi } = content.inicio;
-const fotoReal = { ...sobreMi.foto, pendiente: false };
-const cvReal = { ...sobreMi.cv, pendiente: false };
+const fotoPendiente = { ...sobreMi.foto, pendiente: true };
+const cvPendiente = { ...sobreMi.cv, pendiente: true };
 
 describe('About', () => {
   it('muestra el encabezado, el título técnico y dos párrafos breves que nombran a Extrados y a Global', () => {
@@ -55,7 +55,7 @@ describe('About', () => {
   });
 
   it('sin foto ni CV: no hay imagen de retrato, ni botón de CV, y se ve el avatar con iniciales', () => {
-    const { container } = mostrarConTema(<About />);
+    const { container } = mostrarConTema(<About foto={fotoPendiente} cv={cvPendiente} />);
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(container.querySelector('img')).toBeNull();
     expect(screen.queryByRole('link', { name: sobreMi.cv.texto })).not.toBeInTheDocument();
@@ -63,13 +63,13 @@ describe('About', () => {
   });
 
   it('con foto y CV: muestra la imagen con ancho y alto y el enlace de descarga', () => {
-    const { container } = mostrarConTema(<About foto={fotoReal} cv={cvReal} />);
-    const imagen = screen.getByRole('img', { name: fotoReal.alt });
-    expect(imagen).toHaveAttribute('width', String(fotoReal.ancho));
-    expect(imagen).toHaveAttribute('height', String(fotoReal.alto));
-    expect(imagen).toHaveAttribute('src', `/${fotoReal.archivo}`);
-    const descarga = screen.getByRole('link', { name: cvReal.texto });
-    expect(descarga).toHaveAttribute('href', `/${cvReal.archivo}`);
+    const { container } = mostrarConTema(<About />);
+    const imagen = screen.getByRole('img', { name: sobreMi.foto.alt });
+    expect(imagen).toHaveAttribute('width', String(sobreMi.foto.ancho));
+    expect(imagen).toHaveAttribute('height', String(sobreMi.foto.alto));
+    expect(imagen).toHaveAttribute('src', `/${sobreMi.foto.archivo}`);
+    const descarga = screen.getByRole('link', { name: sobreMi.cv.texto });
+    expect(descarga).toHaveAttribute('href', `/${sobreMi.cv.archivo}`);
     expect(descarga).toHaveAttribute('download');
     expect(container.querySelectorAll('img')).toHaveLength(1);
   });

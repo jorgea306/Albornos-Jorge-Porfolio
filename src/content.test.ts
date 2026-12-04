@@ -130,9 +130,9 @@ describe('content.ts', () => {
     expect(JSON.stringify(trayectoria)).not.toContain(COMPLETAR);
   });
 
-  it('los pendientes que quedan siguen marcados (foto, CV) y los casos ya no tienen COMPLETAR', () => {
+  it('la foto y el CV están cargados y los casos ya no tienen COMPLETAR', () => {
     const { foto, cv } = content.inicio.sobreMi;
-    expect([foto.pendiente, cv.pendiente]).toEqual([true, true]);
+    expect([foto.pendiente, cv.pendiente]).toEqual([false, false]);
     expect(content.sitio.url).toBe('https://jorge-albornos.vercel.app');
     expect(JSON.stringify(content.casos)).not.toContain(COMPLETAR);
   });
