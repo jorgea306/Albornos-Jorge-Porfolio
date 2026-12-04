@@ -6,15 +6,11 @@ Documento generado por `npm run pendientes` a partir de `src/content.ts`. No lo 
 
 Nada pendiente.
 
-## Archivos que faltan (3)
+## Archivos que faltan (0)
 
 El nombre tiene que ser exactamente el de la tabla, con las mismas mayúsculas y la misma extensión.
 
-| Ruta y nombre exactos | Para qué se usa | Tamaño en píxeles |
-| --- | --- | --- |
-| `public/casos/dallas-note/tarjeta.webp` | Tarjeta de "Dallas Note": Captura de la aplicación Dallas Note | 800×450 |
-| `public/retrato.webp` | Foto de Sobre mí: Retrato de Jorge Albornos | 480×480 |
-| `public/cv-jorge-albornos.pdf` | CV para descargar | - |
+Nada pendiente.
 
 ## Cómo cerrar un pendiente
 

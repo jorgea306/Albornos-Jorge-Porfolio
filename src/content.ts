@@ -294,9 +294,9 @@ export const content: Contenido = {
         alt: 'Retrato de Jorge Albornos',
         ancho: 480,
         alto: 480,
-        pendiente: true,
+        pendiente: false,
       },
-      cv: { archivo: 'cv-jorge-albornos.pdf', texto: 'Descargar CV', pendiente: true },
+      cv: { archivo: 'cv-jorge-albornos.pdf', texto: 'Descargar CV', pendiente: false },
     },
     // Orden de la spec (sec R10): Backend, IA, Frontend, Datos, Cloud. Metodologías se suma al final (habilidades de Jorge, 2026-11-16).
     stack: {
@@ -464,7 +464,7 @@ export const content: Contenido = {
       estado: 'publicado',
       variante: 'completa',
       chips: ['NestJS', 'React', 'PostgreSQL'],
-      imagenTarjeta: imagenTarjeta('Captura de la aplicación Dallas Note'),
+      imagenTarjeta: { ...imagenTarjeta('Pantalla de inicio de sesión de la aplicación Dallas Note'), pendiente: false },
       tituloLargo: 'Una semana organizada en un tablero: prioridades claras y avisos a tiempo',
       bajada:
         'Aplicación web para planificar la semana con un tablero estilo Kanban, matriz de Eisenhower, notificaciones push y un planificador con IA.',
